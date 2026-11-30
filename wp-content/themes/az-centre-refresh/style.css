@@ -9,9 +9,9 @@ Text Domain: az-centre-refresh
 */
 
 /* ---------- Fonts (self-hosted, SIL OFL — see assets/fonts) ---------- */
-@font-face{font-family:"Newsreader";src:url(assets/fonts/newsreader.woff) format("woff");font-weight:400 600;font-style:normal;font-display:swap}
-@font-face{font-family:"Newsreader";src:url(assets/fonts/newsreader-italic.woff) format("woff");font-weight:400 500;font-style:italic;font-display:swap}
-@font-face{font-family:"Albert Sans";src:url(assets/fonts/albert-sans.woff) format("woff");font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:"Newsreader";src:url(assets/fonts/newsreader.woff2) format("woff2"),url(assets/fonts/newsreader.woff) format("woff");font-weight:400 600;font-style:normal;font-display:swap}
+@font-face{font-family:"Newsreader";src:url(assets/fonts/newsreader-italic.woff2) format("woff2"),url(assets/fonts/newsreader-italic.woff) format("woff");font-weight:400 500;font-style:italic;font-display:swap}
+@font-face{font-family:"Albert Sans";src:url(assets/fonts/albert-sans.woff2) format("woff2"),url(assets/fonts/albert-sans.woff) format("woff");font-weight:400 700;font-style:normal;font-display:swap}
 
 /* ---------- Tokens: the existing AZ Centre palette ---------- */
 :root{
@@ -484,3 +484,41 @@ body.azr-site .azr-contact h2{color:#fff}
 @media (max-width:640px){.azr-content ul.azr-checklist{grid-template-columns:1fr}}
 .azr-content .azr-service-list li{padding:0}
 .azr-content .azr-service-list li::before{content:none;display:none}
+
+/* ---------- Quote pathway (4.4.0) ---------- */
+.azr-header-quote{display:none}
+@media (max-width:1080px){
+  .azr-header-inner>.azr-header-quote{display:inline-flex;margin-left:auto;min-height:44px;padding:8px 16px;font-size:14px}
+  .azr-header-inner{column-gap:8px}
+}
+@media (max-width:360px){.azr-brand img{width:128px}.azr-header-inner>.azr-header-quote{padding:8px 12px}.azr-menu-toggle{padding:8px 12px}}
+.azr-hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.azr-content a.azr-button{color:#fff}
+.azr-content a.azr-button:hover{color:#fff}
+.azr-button-light{background:#fff;border-color:#fff;color:var(--dark)}
+.azr-button-light:hover{background:var(--tint);border-color:var(--tint);color:var(--dark)}
+.azc-steps-cta{margin:40px 0 0}
+.azr-quote-page{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(28px,4vw,56px);align-items:start}
+.azr-quote-form iframe{display:block;width:100%!important;max-width:100%!important;border:0}
+.azr-quote-fallback{margin:16px 0 0;font-size:15px;color:var(--text)}
+.azr-quote-aside{padding:28px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--cream);color:var(--text);font-size:15px}
+body.azr-site .azr-quote-aside h2{margin:0 0 12px;font-size:26px}
+.azr-quote-aside ul{margin:0 0 20px;padding:0;list-style:none}
+.azr-quote-aside li a{display:flex;align-items:center;min-height:48px;border-bottom:1px solid var(--line);font-weight:600;overflow-wrap:anywhere}
+.azr-quote-aside p{margin:0}
+@media (max-width:860px){.azr-quote-page{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.azr-hero-actions .azr-button{width:100%}.azc-steps-cta .azr-button{width:100%}}
+@media (max-width:420px){
+  .azr-brand img{width:132px}
+  .azr-menu-toggle{width:44px;justify-content:center;padding:0;gap:0;font-size:0!important}
+  .azr-header-inner>.azr-header-quote{padding:8px 12px}
+}
+@media (max-width:360px){.azr-brand img{width:112px}}
+/* Long service labels wrap on narrow screens instead of widening the page */
+@media (max-width:600px){
+  .azr-hero-actions .azr-button,.azr-quote .azr-button,.azr-content a.azr-button{white-space:normal;text-align:center;max-width:100%;line-height:1.25;padding-block:10px}
+}
+.azr-contact .azr-contact-link small{color:#f9e8e0}
+/* One quote block per service page on small screens; breathing room above the hours line */
+.azr-content .azr-quote .azr-hours{margin-top:12px}
+@media (max-width:860px){.azr-content-layout:has(.azr-content .azr-quote) .azr-sidebar-card{display:none}}

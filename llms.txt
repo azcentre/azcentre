@@ -31,7 +31,7 @@ This file is published by AZ Centre Pte Ltd on its official website, https://azc
 - [Accounting and Bookkeeping](https://azcentre.com.sg/outsourced-accounting-and-administrative-services/): Outsourced bookkeeping (monthly or quarterly), GST returns for GST-registered businesses, management reports, year-end financial statements and administrative support. For SMEs and start-ups without an in-house finance team. Clients provide bank statements, invoices, bills, receipts and payroll records.
 - [Corporate Tax](https://azcentre.com.sg/corporate-tax-services/): Estimated Chargeable Income (ECI) filing, preparing the tax computation and filing Form C-S, Form C-S (Lite) or Form C with IRAS, and replying to IRAS queries on the filing. For Singapore companies filing an annual corporate income tax return.
 - [Corporate Secretarial](https://azcentre.com.sg/corporate-secretarial-services/): Company secretary support, statutory registers and minute books, standard resolutions, filing changes with ACRA, AGM documents and annual return filing. For Singapore companies that need to meet ongoing ACRA requirements.
-- [Company Incorporation](https://azcentre.com.sg/incorporation-services-company-registration-company-incorporation/): Registering a Singapore private limited company with ACRA, including name reservation, company constitution, first directors' resolution and first share certificates. The page lists AZ Centre's incorporation packages and the documents required.
+- [Company Incorporation](https://azcentre.com.sg/incorporation-services-company-registration-company-incorporation/): Registering a Singapore private limited company with ACRA, including name reservation, company constitution, first directors' resolution and first share certificates. The page describes what the service covers and the documents required.
 - [Payroll](https://azcentre.com.sg/company-payroll-services/): Monthly payroll calculation, itemised payslips, CPF contribution calculations and Form IR8A preparation. For employers in Singapore without an in-house payroll team.
 - [Other Services](https://azcentre.com.sg/other-services/): Further business support listed on this page, including advisory on accounting and company formation, a registered address service, office administration support and internal audit.
 - [All services](https://azcentre.com.sg/our-services/): Overview of every service.
@@ -40,6 +40,7 @@ This file is published by AZ Centre Pte Ltd on its official website, https://azc
 
 - [Homepage](https://azcentre.com.sg/): Overview of AZ Centre and its services.
 - [About AZ Centre](https://azcentre.com.sg/about-us/): Who AZ Centre is, what it does, office location and company details.
+- [Get a free quote](https://azcentre.com.sg/get-free-quote/): Online enquiry form for any of the services.
 - [Contact AZ Centre](https://azcentre.com.sg/contact-us/): Email, WhatsApp, telephone, office hours, map and directions.
 - [Career](https://azcentre.com.sg/career/): Careers at AZ Centre.
 - [Privacy Policy](https://azcentre.com.sg/privacy-policy/): How AZ Centre handles personal data under Singapore's Personal Data Protection Act (PDPA).
