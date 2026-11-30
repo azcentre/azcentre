@@ -31,8 +31,9 @@
 <link rel="stylesheet" id="az-centre-refresh-css" href="/wp-content/themes/az-centre-refresh/style.css?ver=4.1.2">
 <link rel="stylesheet" id="az-centre-home-css" href="/wp-content/themes/az-centre-refresh/assets/home.css?ver=4.1.2">
 <style>
-.azm-wa-float{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(100px + env(safe-area-inset-bottom,0px));z-index:9999;display:flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:50%;background:#25d366;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.22)}
+.azm-wa-float{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;background:#25d366;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.22)}
 .azm-wa-float:hover{background:#1ebe5b}.azm-wa-float:focus-visible{outline:3px solid #ad4d34;outline-offset:3px}
+@media (max-width:860px){.azm-wa-float{width:48px;height:48px;opacity:.96}.azr-footer{padding-bottom:72px}}
 @media print{.azm-wa-float{display:none}}
 </style>
 <script>
@@ -61,8 +62,7 @@
     <button class="azr-menu-toggle" type="button" aria-expanded="false" aria-controls="azr-nav" data-azr-menu>
       <span class="azr-menu-label">Menu</span><svg class="azr-icon azr-menu-open" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg><svg class="azr-icon azr-menu-close" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg>    </button>
     <nav id="azr-nav" class="azr-nav" aria-label="Main navigation">
-      <a class="azr-nav-link" href="/" aria-current="page">Home</a>
-      <details class="azr-dropdown" data-azr-dropdown>
+            <details class="azr-dropdown" data-azr-dropdown>
         <summary class="azr-nav-link">Our Services <svg class="azr-icon azr-chevron" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary>
         <div class="azr-dropdown-panel">
           <div class="azr-mega">
@@ -86,9 +86,10 @@
         </div>
       </details>
       <a class="azr-nav-link" href="/about-us/">About Us</a>
-            <a class="azr-nav-link" href="/career/">Career</a>
+      <a class="azr-nav-link" href="/post/">Insights</a>
+      <a class="azr-nav-link" href="/contact-us/">Contact</a>
       <a class="azr-nav-phone" href="tel:+6562956430" aria-label="Call AZ Centre on +65 6295 6430"><svg class="azr-icon " viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 4h3.5l1.7 4.3-2.2 1.4a11 11 0 0 0 6.3 6.3l1.4-2.2L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4Z"/></svg><span>+65 6295 6430</span></a>
-      <a class="azr-button" href="/contact-us/">Contact Us</a>
+      <a class="azr-button" href="https://api.whatsapp.com/send/?phone=%2B6562956430&amp;text=Hello+AZ+Centre+Pte+Ltd%2C%0AI+would+like+to+request+a+quote.&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer">Request a Quote<span class="azr-sr"> (opens in a new tab)</span></a>
     </nav>
   </div>
 </header>
@@ -97,23 +98,32 @@
   <section class="azc-hero" aria-labelledby="azc-main-title">
     <div class="azr-wrap azc-hero-grid">
       <div class="azc-hero-copy">
-        <h1 id="azc-main-title">Accounting &amp; corporate services made simpler for Singapore businesses.</h1>
-        <p class="azc-lede">AZ Centre Pte Ltd is a boutique, director-led accounting and corporate secretarial firm, established in 2018. Our team has more than 8 years of experience in accounting and corporate services, supporting Singapore SMEs and start-ups with clear advice and direct access to experienced people.</p>
+        <h1 id="azc-main-title">Your business deserves more than just an accountant.</h1>
+        <p class="azc-lede">Accounting, tax and corporate secretarial support for Singapore businesses, backed by over 15 years of professional experience. AZ Centre Pte Ltd is a boutique, director-led firm, established in 2018.</p>
         <div class="azc-actions">
-          <a class="azr-button" href="https://api.whatsapp.com/send/?phone=%2B6562956430&amp;text=Hello+AZ+Centre+Pte+Ltd%2C+%0AI+would+like+to+enquire+about+something.&amp;type=phone_number&amp;app_absent=0">Speak to our team on WhatsApp <svg class="azr-icon " viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+          <a class="azr-button" href="https://api.whatsapp.com/send/?phone=%2B6562956430&amp;text=Hello+AZ+Centre+Pte+Ltd%2C%0AI+would+like+to+request+a+quote.&amp;type=phone_number&amp;app_absent=0">Request a Quote on WhatsApp <svg class="azr-icon " viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
           <a class="azr-button azr-button-outline" href="tel:+6562956430">Call +65 6295 6430</a>
-          <a class="azr-button azr-button-outline" href="#azc-services">Explore our services</a>
+          <a class="azr-textlink azc-explore" href="#azc-services">Explore our services <svg class="azr-icon " viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
         </div>
         <ul class="azc-trust" aria-label="About AZ Centre">
           <li><svg class="azr-icon " viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Established in 2018</li>
-          <li><svg class="azr-icon " viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Team with 8+ years of experience</li>
-          <li><svg class="azr-icon " viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Director-led</li>
-          <li><svg class="azr-icon " viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>ACRA, IRAS and CPF support</li>
+          <li><svg class="azr-icon " viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>15+ years of professional experience</li>
+          <li><svg class="azr-icon " viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Singapore-based</li>
+          <li><svg class="azr-icon " viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>SME-focused</li>
         </ul>
       </div>
-      <div class="azc-visual">
-        <img src="/wp-content/themes/az-centre-refresh/assets/restored/wp-content/uploads/2020/05/AZ-Centre-Start-Up-1024x853.png" srcset="/wp-content/themes/az-centre-refresh/assets/restored/wp-content/uploads/2020/05/AZ-Centre-Start-Up-768x640.png 768w, /wp-content/themes/az-centre-refresh/assets/restored/wp-content/uploads/2020/05/AZ-Centre-Start-Up-1024x853.png 1024w, /wp-content/themes/az-centre-refresh/assets/restored/wp-content/uploads/2020/05/AZ-Centre-Start-Up-1536x1279.png 1536w" sizes="(max-width: 860px) 90vw, 560px" width="1024" height="853" alt="Illustration of a Singapore start-up team planning their business with AZ Centre's accounting support" fetchpriority="high">
-      </div>
+      <aside class="azc-card" aria-label="AZ Centre at a glance">
+        <p class="azc-card-name">AZ Centre Pte Ltd</p>
+        <p class="azc-card-tag">Build Your Business, Grow Your Wealth</p>
+        <ul class="azc-card-services" role="list">
+          <li>Accounting &amp; bookkeeping</li><li>Corporate tax</li><li>Corporate secretarial</li><li>Company incorporation</li><li>Payroll</li>
+        </ul>
+        <dl class="azc-card-facts">
+          <div><dt>Established</dt><dd>2018</dd></div>
+          <div><dt>Based in</dt><dd>Singapore</dd></div>
+          <div><dt>Firm</dt><dd>Director-led</dd></div>
+        </dl>
+      </aside>
     </div>
     <div class="azr-wrap">
       <dl class="azc-hero-facts">
@@ -140,19 +150,17 @@
       <ul class="azc-audiences" role="list">
                 <li><a href="/incorporation-services-company-registration-company-incorporation/"><h3>Starting a company</h3><p>Register a Singapore private limited company with ACRA and set up what comes next.</p><span class="azc-audience-go"><svg class="azr-icon " viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></a></li>
                 <li><a href="/outsourced-accounting-and-administrative-services/"><h3>Running an SME</h3><p>Bookkeeping, GST returns, management reports and year-end financial statements.</p><span class="azc-audience-go"><svg class="azr-icon " viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></a></li>
+                <li><a href="/corporate-secretarial-services/"><h3>Staying compliant</h3><p>Company secretarial work, ACRA annual returns and IRAS corporate tax filings, handled to the deadlines.</p><span class="azc-audience-go"><svg class="azr-icon " viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></a></li>
                 <li><a href="/company-payroll-services/"><h3>Employing staff</h3><p>Monthly payroll, itemised payslips, CPF contributions and Form IR8A.</p><span class="azc-audience-go"><svg class="azr-icon " viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></a></li>
               </ul>
     </div>
   </section>
 
   <section id="azc-about" class="azc-section azc-about" aria-labelledby="azc-about-title">
-    <div class="azr-wrap azc-about-grid">
-      <figure class="azc-about-figure">
-        <img src="/wp-content/themes/az-centre-refresh/assets/img/az-centre-services-1200.jpg" srcset="/wp-content/themes/az-centre-refresh/assets/img/az-centre-services-720.jpg 720w, /wp-content/themes/az-centre-refresh/assets/img/az-centre-services-1200.jpg 1200w" sizes="(max-width: 860px) 90vw, 520px" width="1200" height="1093" alt="Illustration of an AZ Centre accountant advising a business owner during a meeting" loading="lazy" decoding="async">
-      </figure>
+    <div class="azr-wrap azc-about-grid azc-about-nofig">
       <div class="azc-about-copy">
         <h2 id="azc-about-title">About AZ Centre</h2>
-        <p>AZ Centre Pte Ltd (UEN 201803025C) is a boutique, director-led accounting and corporate secretarial firm at Burlington Square, 175A Bencoolen Street, Singapore. We were established in 2018, and our team has more than 8 years of experience in accounting and corporate services.</p>
+        <p>AZ Centre Pte Ltd (UEN 201803025C) is a boutique, director-led accounting and corporate secretarial firm at Burlington Square, 175A Bencoolen Street, Singapore. We were established in 2018, and our team has over 15 years of professional experience in accounting and corporate services.</p>
         <ul class="azc-values" role="list">
                     <li><span class="azc-value-mark"><svg class="azr-icon " viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><div><h3>Director-led, with direct access to experienced people</h3><p>A small firm, so you can talk to experienced people about your business and get plain-English explanations.</p></div></li>
                     <li><span class="azc-value-mark"><svg class="azr-icon " viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><div><h3>Five core services, one team</h3><p>Company incorporation, corporate secretarial, accounting and bookkeeping, corporate tax and payroll.</p></div></li>
@@ -171,10 +179,10 @@
         <p>Whether you are registering a new company or changing accountants, this is what happens after you contact us.</p>
       </div>
       <ol class="azc-steps azc-steps-4">
-                <li class="azc-step"><span class="azc-step-num" aria-hidden="true">1</span><h3>Tell us what you need</h3><p>Contact us by email, WhatsApp or telephone and tell us about your business and the support you are looking for.</p></li>
-                <li class="azc-step"><span class="azc-step-num" aria-hidden="true">2</span><h3>We confirm the scope</h3><p>We explain which services apply, what the work involves and what information we need from you.</p></li>
-                <li class="azc-step"><span class="azc-step-num" aria-hidden="true">3</span><h3>You send your documents</h3><p>You provide the records and details we ask for, so the work can start.</p></li>
-                <li class="azc-step"><span class="azc-step-num" aria-hidden="true">4</span><h3>We do the work and track the deadlines</h3><p>We prepare and file what is needed and keep you informed of key ACRA and IRAS dates.</p></li>
+                <li class="azc-step"><span class="azc-step-num" aria-hidden="true">1</span><h3>Tell us what you need</h3><p>Message us on WhatsApp, email or call, and tell us about your business and the support you are looking for.</p></li>
+                <li class="azc-step"><span class="azc-step-num" aria-hidden="true">2</span><h3>We understand your requirements</h3><p>We ask the right questions and explain which services apply and what information we need from you.</p></li>
+                <li class="azc-step"><span class="azc-step-num" aria-hidden="true">3</span><h3>We provide a tailored quotation</h3><p>Every engagement is quoted to fit your business. We do not sell fixed-price packages.</p></li>
+                <li class="azc-step"><span class="azc-step-num" aria-hidden="true">4</span><h3>We get started once you agree</h3><p>We begin the work, prepare and file what is needed, and keep you informed of key ACRA and IRAS dates.</p></li>
               </ol>
     </div>
   </section>
@@ -311,7 +319,7 @@
   </div>
 </footer>
 <script src="/wp-content/themes/az-centre-refresh/assets/site.js?ver=4.1.2" defer></script>
-<a class="azm-wa-float" href="https://api.whatsapp.com/send/?phone=%2B6562956430&amp;text=Hello+AZ+Centre+Pte+Ltd%2C+%0AI+would+like+to+enquire+about+something.&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp AZ Centre (opens in a new tab)"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91A9.85 9.85 0 0 0 12.04 2Zm5.8 14.07c-.24.68-1.42 1.3-1.95 1.34-.5.05-.97.23-3.27-.68-2.77-1.09-4.52-3.92-4.65-4.1-.14-.18-1.11-1.48-1.11-2.82 0-1.34.7-2 .95-2.27.24-.27.53-.34.71-.34l.51.01c.16.01.38-.06.6.46.23.54.77 1.88.84 2.01.07.14.11.3.02.48-.09.18-.14.29-.27.45-.14.16-.29.35-.41.47-.14.14-.28.28-.12.55.16.27.7 1.16 1.5 1.88 1.04.92 1.91 1.21 2.18 1.34.27.14.43.11.59-.07.16-.18.68-.79.86-1.07.18-.27.36-.23.61-.14.25.09 1.59.75 1.86.89.27.14.45.2.52.32.07.11.07.66-.17 1.32Z"/></svg></a>
+<a class="azm-wa-float" href="https://api.whatsapp.com/send/?phone=%2B6562956430&amp;text=Hello+AZ+Centre+Pte+Ltd%2C+%0AI+would+like+to+request+a+quote.&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer" aria-label="Request a quote on WhatsApp (opens in a new tab)"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91A9.85 9.85 0 0 0 12.04 2Zm5.8 14.07c-.24.68-1.42 1.3-1.95 1.34-.5.05-.97.23-3.27-.68-2.77-1.09-4.52-3.92-4.65-4.1-.14-.18-1.11-1.48-1.11-2.82 0-1.34.7-2 .95-2.27.24-.27.53-.34.71-.34l.51.01c.16.01.38-.06.6.46.23.54.77 1.88.84 2.01.07.14.11.3.02.48-.09.18-.14.29-.27.45-.14.16-.29.35-.41.47-.14.14-.28.28-.12.55.16.27.7 1.16 1.5 1.88 1.04.92 1.91 1.21 2.18 1.34.27.14.43.11.59-.07.16-.18.68-.79.86-1.07.18-.27.36-.23.61-.14.25.09 1.59.75 1.86.89.27.14.45.2.52.32.07.11.07.66-.17 1.32Z"/></svg></a>
 <script>
 /* Jotform AI chatbot, loaded 2 seconds after the page, exactly as on the live site. */
 document.addEventListener('DOMContentLoaded', function () {

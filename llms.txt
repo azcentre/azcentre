@@ -9,6 +9,8 @@ This file is published by AZ Centre Pte Ltd on its official website, https://azc
 - Legal name: AZ Centre Pte Ltd
 - UEN: 201803025C
 - Official website: https://azcentre.com.sg/
+- Established: 2018. The team has over 15 years of professional experience in accounting and corporate services (this describes the team's experience, not the age of the company).
+- Services are quoted individually; the website does not publish prices.
 - Country: Singapore
 - Office: 175A Bencoolen Street #06-01, Burlington Square, Singapore 189650 (located within AccFin Management premises)
 - Telephone: +65 6295 6430
@@ -21,7 +23,7 @@ This file is published by AZ Centre Pte Ltd on its official website, https://azc
 
 - Small and medium-sized enterprises (SMEs): bookkeeping, GST returns, management reports, year-end financial statements, corporate tax and payroll.
 - Start-ups, entrepreneurs and newly incorporated companies: company incorporation with ACRA, then corporate secretarial, accounting and tax support.
-- Foreign-owned Singapore companies and overseas founders: incorporation, including packages for corporate and foreign shareholders and guidance on the documents needed from founders outside Singapore.
+- Foreign-owned Singapore companies and overseas founders: incorporation, including for corporate and foreign shareholders and guidance on the documents needed from founders outside Singapore.
 - Businesses that want to outsource accounting and administration instead of hiring an in-house team.
 
 ## Services

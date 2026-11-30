@@ -114,3 +114,47 @@
 .azc-faq-wrap{max-width:820px}
 .azc-faq-note{margin-top:20px;font-size:14px;color:var(--text)}
 .azc-actions{flex-wrap:wrap}
+
+/* v4.2 visual refinement: same palette and pictures, stronger hierarchy and rhythm */
+.azc-hero{padding-top:clamp(40px,5vw,72px);background:linear-gradient(180deg,var(--cream) 0,var(--cream) calc(100% - 64px),#fff calc(100% - 64px))}
+.azc-hero h1{max-width:15ch;font-size:clamp(40px,4.7vw,66px);line-height:1.04}
+.azc-lede{max-width:50ch;font-size:clamp(17px,1.35vw,19px)}
+.azc-actions{gap:12px 14px}
+.azc-visual{aspect-ratio:1/.9;justify-self:end;width:100%;max-width:560px}
+.azc-hero-facts{margin-top:clamp(36px,4vw,56px);border:1px solid var(--line);border-radius:var(--r-md);background:#fff;box-shadow:var(--shadow)}
+.azc-hero-facts>div{padding:22px 28px}
+.azc-hero-facts>div+div{padding-left:28px}
+.azc-section{padding:clamp(64px,8vw,112px) 0}
+.azc-services-intro p{font-size:18px}
+.azc-services .azr-service-list>*{transition:background-color .2s var(--ease)}
+.azc-services .azr-service-list>*:hover{background:var(--cream)}
+.azc-who{background:#fff;border-top:1px solid var(--line)}
+.azc-audiences{gap:0;border-top:2px solid var(--ink)}
+.azc-audiences li{border-bottom:1px solid var(--line)}
+@media (min-width:861px){.azc-audiences{grid-template-columns:repeat(3,minmax(0,1fr))}.azc-audiences li+li{border-left:1px solid var(--line)}}
+.azc-audiences a{padding:28px 28px 64px;border:0;border-radius:0;background:transparent;transition:background-color .2s var(--ease)}
+.azc-audiences a:hover{background:var(--cream);transform:none}
+.azc-audiences h3{font-size:clamp(24px,2.2vw,30px);margin-bottom:10px}
+.azc-audience-go{left:28px;bottom:24px;transition:transform .2s var(--ease)}
+.azc-audiences a:hover .azc-audience-go{transform:translateX(4px)}
+.azc-about-figure{transform:rotate(-1deg)}
+.azc-guides-list a{background:var(--cream);border:1px solid var(--line);border-top:2px solid var(--rust);transition:background-color .2s var(--ease)}
+.azc-guides-list a:hover{background:var(--sand)}
+.azc-faq{background:var(--cream)}
+@media (prefers-reduced-motion:reduce){.azc-services .azr-service-list>*,.azc-audiences a,.azc-audience-go,.azc-guides-list a{transition:none}}
+@media (max-width:860px){.azc-hero{background:var(--cream)}.azc-visual{justify-self:center}.azc-audiences a{padding:24px 4px 56px}.azc-audience-go{left:4px}}
+body.azr-site .azc-hero h1{max-width:15ch;font-size:clamp(38px,4.4vw,62px);line-height:1.05}
+.azc-explore{align-self:center;margin-left:6px;font-weight:600}
+@media (max-width:600px){body.azr-site .azc-hero h1{font-size:clamp(36px,10vw,46px)}.azc-explore{margin-left:0}}
+
+/* v4.3 hero card replaces the stock-style illustration; about section without figure */
+.azc-card{justify-self:end;width:100%;max-width:460px;padding:clamp(28px,3.4vw,44px);border-radius:var(--r-lg);background:var(--deep);color:#f6e7de;box-shadow:var(--shadow)}
+.azc-card-name{margin:0;font:500 clamp(28px,2.6vw,36px)/1.1 var(--serif);color:#fff;letter-spacing:-.01em}
+.azc-card-tag{margin:10px 0 0;font:italic 400 19px/1.35 var(--serif);color:#f0b9a2}
+.azc-card-services{margin:28px 0 0;padding:0;list-style:none;border-top:1px solid rgba(255,255,255,.18)}
+.azc-card-services li{padding:11px 0;border-bottom:1px solid rgba(255,255,255,.18);font-size:16px;color:#f6e7de}
+.azc-card-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:24px 0 0}
+.azc-card-facts dt{font-size:13px;color:#e6c9bb;letter-spacing:.02em}
+.azc-card-facts dd{margin:2px 0 0;font:500 20px/1.2 var(--serif);color:#fff}
+@media (min-width:861px){.azc-about-nofig{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:start}}
+@media (max-width:860px){.azc-card{justify-self:stretch;max-width:none}}

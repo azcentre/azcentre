@@ -472,3 +472,15 @@ body.azr-site .azr-contact h2{color:#fff}
 .azr-about-serve strong{color:var(--ink)}
 .azr-about-contact{font-style:normal;line-height:1.7;margin:0 0 16px}
 @media (max-width:700px){.azr-about-facts{grid-template-columns:1fr}}
+
+/* v4.3: saved Elementor lists carried their own icons and spacing br tags; keep one marker per item */
+.azr-content .azr-saved li svg[aria-hidden="true"]{display:none}
+.azr-saved li br{display:none}
+.azr-saved li>p{margin:0}
+.azr-content img[src*="/dots-"],.azr-content img[src*="shapes.png"]{display:none}
+.azr-content ul.azr-checklist{list-style:none;margin:20px 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;border-top:1px solid var(--line)}
+.azr-content ul.azr-checklist li{padding:12px 0 12px 28px;border-bottom:1px solid var(--line);position:relative}
+.azr-content ul.azr-checklist li::before{content:"";position:absolute;left:4px;top:1.15em;width:9px;height:9px;border-radius:50%;background:var(--rust)}
+@media (max-width:640px){.azr-content ul.azr-checklist{grid-template-columns:1fr}}
+.azr-content .azr-service-list li{padding:0}
+.azr-content .azr-service-list li::before{content:none;display:none}
