@@ -1,0 +1,45 @@
+/* Subtle site-wide motion. Everything is off when the visitor asks for reduced motion. The footer is not touched. */
+@media (prefers-reduced-motion:no-preference){
+  /* Inner page headings (the homepage hero is handled in home.css) */
+  .azr-page-hero-inner>div>*{animation:azm-in .5s ease-out both}
+  .azr-page-hero-inner>div>*:nth-child(2){animation-delay:.08s}
+  .azr-page-hero-inner>div>*:nth-child(n+3){animation-delay:.14s}
+
+  /* Scroll reveal: classes are added by motion.js only to content below the screen */
+  .azm-pre{opacity:0;transform:translateY(16px)}
+  .azm-in{transition:opacity .45s ease-out,transform .45s ease-out!important;transition-delay:var(--azm-delay,0ms)!important}
+
+  /* Buttons */
+  .azr-header .azr-button,#azr-main .azr-button,#azr-main .azr-quote-alt{transition:background-color .25s,border-color .25s,color .25s,box-shadow .25s,transform .25s ease-out}
+  .azm-wa-float{transition:background-color .25s,box-shadow .25s,transform .25s ease-out}
+}
+@media (prefers-reduced-motion:no-preference) and (hover:hover){
+  .azr-header .azr-button:hover,#azr-main .azr-button:hover,#azr-main .azr-quote-alt:hover,.azm-wa-float:hover{transform:translateY(-2px)}
+  .azr-header .azr-button:active,#azr-main .azr-button:active,#azr-main .azr-quote-alt:active,.azm-wa-float:active{transform:translateY(0)}
+}
+
+/* Desktop navigation underline */
+@media (min-width:1081px){
+  .azr-nav>.azr-nav-link,.azr-dropdown>summary.azr-nav-link{position:relative}
+  .azr-nav>.azr-nav-link::after,.azr-dropdown>summary.azr-nav-link::after{content:"";position:absolute;left:14px;right:14px;bottom:3px;height:2px;background:var(--rust);transform:scaleX(0);transform-origin:left}
+  .azr-nav>.azr-nav-link:hover::after,.azr-nav>.azr-nav-link:focus-visible::after,.azr-nav>.azr-nav-link[aria-current="page"]::after,.azr-dropdown>summary.azr-nav-link:hover::after,.azr-dropdown>summary.azr-nav-link:focus-visible::after,.azr-dropdown[open]>summary.azr-nav-link::after{transform:scaleX(1)}
+}
+@media (min-width:1081px) and (prefers-reduced-motion:no-preference){
+  .azr-nav>.azr-nav-link::after,.azr-dropdown>summary.azr-nav-link::after{transition:transform .3s ease-out}
+}
+
+/* Mobile menu open and close (newer browsers; others open instantly as before) */
+@media (max-width:1080px) and (prefers-reduced-motion:no-preference){
+  .azr-js .azr-header .azr-nav{opacity:0;transform:translateY(-8px);transition:opacity .3s ease-out,transform .3s ease-out,display .3s allow-discrete}
+  .azr-js .azr-header.is-open .azr-nav{opacity:1;transform:none}
+  @starting-style{.azr-js .azr-header.is-open .azr-nav{opacity:0;transform:translateY(-8px)}}
+}
+
+/* FAQ open and close (newer browsers). The existing chevron already rotates. */
+@media (prefers-reduced-motion:no-preference){
+  @supports selector(::details-content){
+    .azr-faq-item::details-content{opacity:0;transform:translateY(-6px);transition:opacity .3s ease-out,transform .3s ease-out,content-visibility .3s allow-discrete}
+    .azr-faq-item[open]::details-content{opacity:1;transform:none}
+  }
+}
+@keyframes azm-in{from{opacity:.25;transform:translateY(12px)}to{opacity:1;transform:none}}

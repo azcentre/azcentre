@@ -198,15 +198,15 @@ body.azr-site .azc-hero h1{max-width:15ch;font-size:clamp(38px,4.4vw,62px);line-
   .azc-hub-services a{animation:azc-in .4s var(--ease) backwards}
   .azc-hub-services li::before{transform-origin:top;animation:azc-line-y .3s linear both}
   .azc-hub-services li::after{transform-origin:left;animation:azc-line-x .25s var(--ease) both}
-  .azc-hub-services li:nth-child(1)::before,.azc-hub-services li:nth-child(1)::after,.azc-hub-services li:nth-child(1) a{animation-delay:.15s}
-  .azc-hub-services li:nth-child(2)::before,.azc-hub-services li:nth-child(2)::after,.azc-hub-services li:nth-child(2) a{animation-delay:.22s}
-  .azc-hub-services li:nth-child(3)::before,.azc-hub-services li:nth-child(3)::after,.azc-hub-services li:nth-child(3) a{animation-delay:.29s}
-  .azc-hub-services li:nth-child(4)::before,.azc-hub-services li:nth-child(4)::after,.azc-hub-services li:nth-child(4) a{animation-delay:.36s}
-  .azc-hub-services li:nth-child(5)::before,.azc-hub-services li:nth-child(5)::after,.azc-hub-services li:nth-child(5) a{animation-delay:.43s}
+  .azc-hub-services li:nth-child(1)::before,.azc-hub-services li:nth-child(1)::after,.azc-hub-services li:nth-child(1) a{animation-delay:.1s}
+  .azc-hub-services li:nth-child(2)::before,.azc-hub-services li:nth-child(2)::after,.azc-hub-services li:nth-child(2) a{animation-delay:.14s}
+  .azc-hub-services li:nth-child(3)::before,.azc-hub-services li:nth-child(3)::after,.azc-hub-services li:nth-child(3) a{animation-delay:.18s}
+  .azc-hub-services li:nth-child(4)::before,.azc-hub-services li:nth-child(4)::after,.azc-hub-services li:nth-child(4) a{animation-delay:.22s}
+  .azc-hub-services li:nth-child(5)::before,.azc-hub-services li:nth-child(5)::after,.azc-hub-services li:nth-child(5) a{animation-delay:.26s}
   .azw-pre{opacity:0;transform:translateY(14px)}
   .azw-in{transition:opacity .5s var(--ease),transform .5s var(--ease)!important;transition-delay:var(--azw-delay,0ms)!important}
   .azc-home .azr-button,.azc-hub-services a,.azm-wa-float{transition:background-color .2s,border-color .2s,color .2s,box-shadow .2s,transform .2s var(--ease)}
-  .azc-home .azr-button:hover,.azm-wa-float:hover{transform:translateY(-1px)}
+  .azc-home .azr-button:hover,.azm-wa-float:hover{transform:translateY(-2px)}
   .azc-hub-services a:hover{transform:translateX(2px)}
 }
 @keyframes azc-in{from{opacity:.25;transform:translateY(10px)}to{opacity:1;transform:none}}
