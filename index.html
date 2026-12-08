@@ -28,12 +28,27 @@
 <link rel="canonical" href="https://azcentre.com.sg/">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["Organization","AccountingService"],"@id":"https://azcentre.com.sg/#organization","name":"AZ Centre Pte Ltd","legalName":"AZ CENTRE PTE. LTD.","identifier":{"@type":"PropertyValue","propertyID":"UEN","value":"201803025C"},"url":"https://azcentre.com.sg/","foundingDate":"2018","logo":"https://azcentre.com.sg/wp-content/themes/az-centre-refresh/assets/logo.jpg","image":"https://azcentre.com.sg/wp-content/themes/az-centre-refresh/assets/img/og-image.jpg","description":"Boutique, director-led accounting, bookkeeping, tax and corporate secretarial services for Singapore SMEs and start-ups. Established 2018. WhatsApp our team.","telephone":"+65 6295 6430","email":"hltan@azcentre.com.sg","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"10:00","closes":"17:30"}],"address":{"@type":"PostalAddress","streetAddress":"175A Bencoolen Street #06-01, Burlington Square","addressLocality":"Singapore","postalCode":"189650","addressCountry":"SG"},"hasMap":"https://www.google.com/maps/dir/?api=1&destination=175A%20Bencoolen%20Street%20Burlington%20Square%20Singapore%20189650","contactPoint":{"@type":"ContactPoint","contactType":"customer service","telephone":"+65 6295 6430","email":"hltan@azcentre.com.sg","areaServed":"SG","availableLanguage":["English"]},"areaServed":{"@type":"Country","name":"Singapore"}},{"@type":"WebSite","@id":"https://azcentre.com.sg/#website","url":"https://azcentre.com.sg/","name":"AZ Centre Pte Ltd","inLanguage":"en-SG","publisher":{"@id":"https://azcentre.com.sg/#organization"}}]}</script>
 <link rel="stylesheet" id="az-centre-refresh-css" href="/wp-content/themes/az-centre-refresh/style.css?ver=4.4.0">
-<link rel="stylesheet" id="az-centre-home-css" href="/wp-content/themes/az-centre-refresh/assets/home.css?ver=4.4.0">
+<link rel="stylesheet" id="az-centre-home-css" href="/wp-content/themes/az-centre-refresh/assets/home.css?ver=4.7.0">
 <style>
-.azm-wa-float{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;background:#25d366;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.22)}
-.azm-wa-float:hover{background:#1ebe5b}.azm-wa-float:focus-visible{outline:3px solid #ad4d34;outline-offset:3px}
-@media (max-width:860px){.azm-wa-float{width:48px;height:48px;opacity:.96}.azr-footer{padding-bottom:72px}}
-@media print{.azm-wa-float{display:none}}
+.azm-wa-float{position:fixed;right:max(12px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;display:inline-flex;align-items:center;gap:7px;height:44px;padding:0 15px 0 12px;border-radius:999px;background:#ad4d34;color:#fff;font:600 14px/1 var(--sans);white-space:nowrap;text-decoration:none;box-shadow:0 4px 14px rgba(69,45,42,.25)}
+.azm-wa-float:hover{background:#893b2b;color:#fff}.azm-wa-float:focus-visible{outline:3px solid #5f342d;outline-offset:3px}
+/* Jotform chatbot launcher and greeting. These class names belong to Jotform and could change. */
+.embedded-agent-container{bottom:calc(56px + env(safe-area-inset-bottom,0px))!important}
+/* Automatic greeting hidden on this page only. The Jotform account setting is unchanged. */
+.ai-agent-chat-avatar-tooltip{display:none!important}
+/* Shown only after scrolling up, away from the top section and footer. An open chat or a focused button is never hidden. */
+html.azw-hide .azm-wa-float:not(:focus-visible),html.azw-hide .embedded-agent-container:not(.opened):not(:focus-within),html.azw-hide .embedded-agent-container:not(.opened):not(:focus-within) *{visibility:hidden!important}
+/* Small chat button in the header, after the top section. It sits in empty header space, so it covers no page content. */
+.azw-chat{position:absolute;display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:1px solid #ad4d34;border-radius:999px;background:#fff;color:#ad4d34;cursor:pointer;visibility:hidden;opacity:0}
+.azw-chat:hover{background:#fff7f4}.azw-chat:focus-visible{outline:3px solid #5f342d;outline-offset:2px}
+html.azw-past:not(.azw-open) .azw-chat{visibility:visible;opacity:1}
+@media (prefers-reduced-motion:no-preference){.azw-chat{transition:opacity .3s,visibility .3s}}
+/* No room beside the logo below 360px, so no header button there. */
+@media (max-width:359px){.azw-chat{display:none}}
+/* Desktop: a quiet outlined "Chat with us" pill beside the logo, apart from the navigation. */
+.azw-chat-text{display:none}
+@media (min-width:1025px){.azw-chat{width:auto;height:36px;gap:7px;padding:0 14px 0 12px;border-color:rgba(173,77,52,.45);background:transparent;font:500 13px/1 var(--sans);white-space:nowrap}.azw-chat svg{width:16px;height:16px}.azw-chat-text{display:inline}}
+@media print{.azm-wa-float,.azw-chat{display:none}}
 </style>
 <script>
 /* Google tag (Site Kit, GT-MQDWK6BG), with the same consent defaults as the live site. Only runs on the real domain, so previews do not send data. */
@@ -104,8 +119,25 @@
   <section class="azc-hero" aria-labelledby="azc-main-title">
     <div class="azr-wrap azc-hero-grid">
       <div class="azc-hero-copy">
-        <h1 id="azc-main-title">Your business deserves more than just an accountant.</h1>
-        <p class="azc-lede">One team for your accounting, tax and corporate compliance, with director-led support and clear advice. AZ Centre is a Singapore boutique firm established in 2018, and our team has over 15 years of professional experience.</p>
+        <p class="azc-eyebrow">All-in-One Accounting &amp; Corporate Services</p>
+        <h1 id="azc-main-title">Your Business Deserves More Than an Accountant.</h1>
+        <p class="azc-lede">One boutique, director-led firm for Singapore SMEs. AZ Centre was established in 2018, and our team has over 15 years of professional experience in accounting and corporate services.</p>
+      </div>
+      <nav class="azc-hub" aria-labelledby="azc-hub-name">
+        <div class="azc-hub-root">
+          <p class="azc-hub-name" id="azc-hub-name">AZ Centre Pte Ltd</p>
+          <p class="azc-hub-tag">Build Your Business, Grow Your Wealth</p>
+        </div>
+        <p class="azc-hub-label">Five services, one firm</p>
+        <ul class="azc-hub-services" role="list">
+          <li><a href="/outsourced-accounting-and-administrative-services/">Accounting &amp; Bookkeeping<span aria-hidden="true">&rarr;</span></a></li>
+          <li><a href="/corporate-tax-services/">Corporate Tax<span aria-hidden="true">&rarr;</span></a></li>
+          <li><a href="/company-payroll-services/">Payroll &amp; CPF<span aria-hidden="true">&rarr;</span></a></li>
+          <li><a href="/corporate-secretarial-services/">Corporate Secretarial<span aria-hidden="true">&rarr;</span></a></li>
+          <li><a href="/incorporation-services-company-registration-company-incorporation/">Company Incorporation<span aria-hidden="true">&rarr;</span></a></li>
+        </ul>
+      </nav>
+      <div class="azc-hero-more">
         <div class="azc-actions">
           <a class="azr-button" href="/get-free-quote/">Get Free Quote <svg class="azr-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
           <a class="azr-button azr-button-outline" href="https://api.whatsapp.com/send/?phone=%2B6562956430&amp;text=Hello+AZ+Centre+Pte+Ltd%2C%0AI+would+like+to+request+a+quote.&amp;type=phone_number&amp;app_absent=0">WhatsApp us</a>
@@ -118,18 +150,6 @@
           <li><svg class="azr-icon " viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>SME-focused</li>
         </ul>
       </div>
-      <aside class="azc-card" aria-label="AZ Centre at a glance">
-        <p class="azc-card-name">AZ Centre Pte Ltd</p>
-        <p class="azc-card-tag">Build Your Business, Grow Your Wealth</p>
-        <ul class="azc-card-services" role="list">
-          <li>Accounting &amp; bookkeeping</li><li>Corporate tax</li><li>Corporate secretarial</li><li>Company incorporation</li><li>Payroll</li>
-        </ul>
-        <dl class="azc-card-facts">
-          <div><dt>Established</dt><dd>2018</dd></div>
-          <div><dt>Based in</dt><dd>Singapore</dd></div>
-          <div><dt>Firm</dt><dd>Director-led</dd></div>
-        </dl>
-      </aside>
     </div>
     <div class="azr-wrap">
       <dl class="azc-hero-facts">
@@ -328,7 +348,96 @@
   </div>
 </footer>
 <script src="/wp-content/themes/az-centre-refresh/assets/site.js?ver=4.4.0" defer></script>
-<a class="azm-wa-float" href="https://api.whatsapp.com/send/?phone=%2B6562956430&amp;text=Hello+AZ+Centre+Pte+Ltd%2C+%0AI+would+like+to+request+a+quote.&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer" aria-label="Request a quote on WhatsApp (opens in a new tab)"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91A9.85 9.85 0 0 0 12.04 2Zm5.8 14.07c-.24.68-1.42 1.3-1.95 1.34-.5.05-.97.23-3.27-.68-2.77-1.09-4.52-3.92-4.65-4.1-.14-.18-1.11-1.48-1.11-2.82 0-1.34.7-2 .95-2.27.24-.27.53-.34.71-.34l.51.01c.16.01.38-.06.6.46.23.54.77 1.88.84 2.01.07.14.11.3.02.48-.09.18-.14.29-.27.45-.14.16-.29.35-.41.47-.14.14-.28.28-.12.55.16.27.7 1.16 1.5 1.88 1.04.92 1.91 1.21 2.18 1.34.27.14.43.11.59-.07.16-.18.68-.79.86-1.07.18-.27.36-.23.61-.14.25.09 1.59.75 1.86.89.27.14.45.2.52.32.07.11.07.66-.17 1.32Z"/></svg></a>
+<noscript><style>.azr-footer{padding-bottom:76px}</style></noscript>
+<a class="azm-wa-float" href="https://api.whatsapp.com/send/?phone=%2B6562956430&amp;text=Hello+AZ+Centre+Pte+Ltd%2C+%0AI+would+like+to+request+a+quote.&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp us for a quote (opens in a new tab)"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91A9.85 9.85 0 0 0 12.04 2Zm5.8 14.07c-.24.68-1.42 1.3-1.95 1.34-.5.05-.97.23-3.27-.68-2.77-1.09-4.52-3.92-4.65-4.1-.14-.18-1.11-1.48-1.11-2.82 0-1.34.7-2 .95-2.27.24-.27.53-.34.71-.34l.51.01c.16.01.38-.06.6.46.23.54.77 1.88.84 2.01.07.14.11.3.02.48-.09.18-.14.29-.27.45-.14.16-.29.35-.41.47-.14.14-.28.28-.12.55.16.27.7 1.16 1.5 1.88 1.04.92 1.91 1.21 2.18 1.34.27.14.43.11.59-.07.16-.18.68-.79.86-1.07.18-.27.36-.23.61-.14.25.09 1.59.75 1.86.89.27.14.45.2.52.32.07.11.07.66-.17 1.32Z"/></svg><span>WhatsApp us</span></a>
+<script>
+/* Homepage only: floating buttons, chatbot greeting close button, and scroll reveal. */
+(function () {
+  var d = document, root = d.documentElement, hasIO = 'IntersectionObserver' in window;
+  var hero = d.querySelector('.azc-hero'), footer = d.querySelector('.azr-footer');
+  if (hero && footer && hasIO) {
+    var onHero = true, onFooter = false;
+    var goingUp = false, last = Math.max(window.pageYOffset, 0);
+    var update = function () {
+      root.classList.toggle('azw-hide', !goingUp || onHero || onFooter);
+      root.classList.toggle('azw-past', !onHero);
+    };
+    update();
+    window.addEventListener('scroll', function () {
+      var y = Math.max(window.pageYOffset, 0);
+      if (Math.abs(y - last) < 8) return;
+      goingUp = y < last;
+      last = y;
+      update();
+    }, { passive: true });
+    new IntersectionObserver(function (e) { onHero = e[e.length - 1].isIntersecting; update(); }, { rootMargin: '-72px 0px 0px 0px' }).observe(hero);
+    new IntersectionObserver(function (e) { onFooter = e[e.length - 1].isIntersecting; update(); }).observe(footer);
+  }
+  /* The header chat button is added only once Jotform's launcher exists, and passes the click to it. */
+  var chatButton, watched;
+  var launcher = function () { return d.querySelector('.embedded-agent-container .ai-agent-chat-avatar'); };
+  var place = function () {
+    var brand = d.querySelector('.azr-brand'), quote = d.querySelector('.azr-header-quote');
+    if (!chatButton || !chatButton.offsetParent) return;
+    var base = chatButton.offsetParent.getBoundingClientRect(), left;
+    if (window.innerWidth > 1024) left = brand.getBoundingClientRect().right + 24;
+    else left = quote.getBoundingClientRect().left - chatButton.offsetWidth - 8;
+    chatButton.style.left = (left - base.left) + 'px';
+    chatButton.style.top = ((base.height - chatButton.offsetHeight) / 2) + 'px';
+  };
+  new MutationObserver(function () {
+    var box = d.querySelector('.embedded-agent-container');
+    var bar = d.querySelector('.azr-header-inner'), quote = d.querySelector('.azr-header-quote');
+    if (!box || !launcher() || !bar || !quote) return;
+    if (box !== watched) {
+      watched = box;
+      var sync = function () { root.classList.toggle('azw-open', box.classList.contains('opened')); };
+      new MutationObserver(sync).observe(box, { attributes: true, attributeFilter: ['class'] });
+      sync();
+    }
+    if (chatButton) return;
+    chatButton = d.createElement('button');
+    chatButton.type = 'button';
+    chatButton.className = 'azw-chat';
+    chatButton.setAttribute('aria-label', 'Chat with us');
+    chatButton.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span class="azw-chat-text">Chat with us</span>';
+    chatButton.addEventListener('click', function () {
+      var a = launcher();
+      if (a) (a.querySelector('img') || a).click();
+    });
+    bar.insertBefore(chatButton, quote);
+    place();
+    window.addEventListener('resize', place);
+  }).observe(d.body, { childList: true, subtree: true });
+
+  if (!hasIO || !window.matchMedia || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var targets = d.querySelectorAll('.azc-services-intro, .azr-service-list > li, .azc-who h2, .azc-audiences > li, .azc-about-copy > h2, .azc-about-copy > p, .azc-values > li, .azc-approach-head, .azc-steps > li, .azc-guides-list > li, .azc-faq h2, .azr-faq-item, .azr-contact-copy, .azr-contact-side, .azr-office-copy');
+  var show = function (el) {
+    if (!el.classList.contains('azw-pre')) return;
+    el.classList.add('azw-in');
+    el.classList.remove('azw-pre');
+    setTimeout(function () { el.classList.remove('azw-in'); el.style.removeProperty('--azw-delay'); }, 900);
+  };
+  var io = new IntersectionObserver(function (entries) {
+    var n = 0;
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      e.target.style.setProperty('--azw-delay', Math.min(n++, 4) * 60 + 'ms');
+      io.unobserve(e.target);
+      show(e.target);
+    });
+  });
+  /* Only content still below the screen is hidden, so nothing already visible flashes. */
+  targets.forEach(function (el) {
+    if (el.getBoundingClientRect().top <= window.innerHeight) return;
+    el.classList.add('azw-pre');
+    io.observe(el);
+  });
+  d.addEventListener('focusin', function (e) { var el = e.target.closest && e.target.closest('.azw-pre'); if (el) show(el); });
+  window.addEventListener('beforeprint', function () { targets.forEach(show); });
+})();
+</script>
+
 <script>
 /* Jotform AI chatbot: loads on the visitor's first interaction, or 8 seconds after the page is parsed, whichever comes first. */
 (function () {
