@@ -1,6 +1,6 @@
 # AZ Centre Pte Ltd
 
-> AZ Centre Pte Ltd (UEN 201803025C) is a Singapore accounting and corporate services firm. It provides accounting and bookkeeping, corporate tax, corporate secretarial, company incorporation and payroll services to Singapore SMEs, start-ups, entrepreneurs and foreign-owned Singapore companies.
+> AZ Centre Pte Ltd (UEN 201803025C) is a boutique, director-led firm providing All-in-One Accounting & Corporate Services in Singapore. Its five main services are accounting and bookkeeping, corporate tax, corporate secretarial, company incorporation and payroll, for Singapore SMEs, start-ups, entrepreneurs and foreign-owned Singapore companies.
 
 This file is published by AZ Centre Pte Ltd on its official website, https://azcentre.com.sg/. It summarises the company and points to the pages that describe its services. The linked pages are the authoritative source.
 
@@ -8,13 +8,14 @@ This file is published by AZ Centre Pte Ltd on its official website, https://azc
 
 - Legal name: AZ Centre Pte Ltd
 - UEN: 201803025C
+- Positioning: All-in-One Accounting & Corporate Services. Boutique and director-led: one firm for accounting and bookkeeping, corporate tax, payroll, corporate secretarial and company incorporation.
+- Tagline: "Your Business Deserves More Than an Accountant."
 - Official website: https://azcentre.com.sg/
 - Established: 2018. The team has over 15 years of professional experience in accounting and corporate services (this describes the team's experience, not the age of the company).
 - Services are quoted individually; the website does not publish prices.
 - Country: Singapore
 - Office: 175A Bencoolen Street #06-01, Burlington Square, Singapore 189650 (located within AccFin Management premises)
 - Telephone: +65 6295 6430
-- Mobile: +65 9151 1907
 - Email: hltan@azcentre.com.sg
 - Consultant hours: Monday to Friday, 10:00 AM to 5:30 PM, Singapore Time (UTC+8)
 - What it is: a private Singapore company providing accounting, tax, corporate secretarial, incorporation and payroll services. It is not a government agency.
@@ -55,6 +56,7 @@ General information published by AZ Centre. Each shows its last-updated date; ru
 - [Singapore Subsidiary Registration](https://azcentre.com.sg/singapore-subsidiary-registration/): Setting up a Singapore subsidiary as a foreign company. Topic: foreign-owned companies. Last updated February 2024.
 - [Key Facts about Singapore Subsidiary](https://azcentre.com.sg/key-facts-about-singapore-subsidiary/): Shareholding and local director requirements for a Singapore subsidiary. Topic: foreign-owned companies. Last updated February 2024.
 - [What is Representative Office?](https://azcentre.com.sg/what-is-representative-office/): What a representative office is and how it differs from a company. Topic: foreign-owned companies. Last updated February 2024.
+- [You've set up your company in Singapore. What next?](https://azcentre.com.sg/things-to-do-after-incorporating-a-company-in-singapore/): Ten things to sort out after registering a Pte. Ltd. Topic: company incorporation and compliance. Published December 2026.
 - [Engaging Outsourced Accounting Services in Singapore](https://azcentre.com.sg/engaging-outsourced-accounting-services-in-singapore/): Reasons SMEs outsource accounting instead of hiring in-house. Topic: accounting. Last updated August 2025.
 - [Why Engaging Our Corporate Secretarial and Accounting Services](https://azcentre.com.sg/why-engaging-our-corporate-secretarial-and-accounting-services/): Why companies outsource compliance and accounting work. Topic: corporate secretarial and accounting. Last updated February 2024.
 
