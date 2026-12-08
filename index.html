@@ -36,7 +36,7 @@
 .embedded-agent-container{bottom:calc(56px + env(safe-area-inset-bottom,0px))!important}
 /* Automatic greeting hidden on this page only. The Jotform account setting is unchanged. */
 .ai-agent-chat-avatar-tooltip{display:none!important}
-/* Shown only while scrolling, away from the top section and footer. An open chat, or a button being pointed at or focused, stays. */
+/* Always shown, except near the footer. An open chat, or a button being pointed at or focused, stays. */
 html.azw-hide .azm-wa-float:not(:focus-visible),html.azw-hide .embedded-agent-container:not(.opened):not(:focus-within),html.azw-hide .embedded-agent-container:not(.opened):not(:focus-within) *{visibility:hidden!important}
 @media (hover:hover){html.azw-hide .azm-wa-float:hover,html.azw-hide .embedded-agent-container:hover,html.azw-hide .embedded-agent-container:hover *{visibility:visible!important}}
 /* Small chat button in the header, after the top section. It sits in empty header space, so it covers no page content. */
@@ -358,19 +358,11 @@ html.azw-past:not(.azw-open) .azw-chat{visibility:visible;opacity:1}
   var hero = d.querySelector('.azc-hero'), footer = d.querySelector('.azr-footer');
   if (hero && footer && hasIO) {
     var onHero = true, onFooter = false;
-    var scrolling = false, timer;
     var update = function () {
-      root.classList.toggle('azw-hide', !scrolling || onHero || onFooter);
+      root.classList.toggle('azw-hide', onFooter);
       root.classList.toggle('azw-past', !onHero);
     };
     update();
-    /* Shown while the page is scrolling, hidden again 3 seconds after it stops. */
-    window.addEventListener('scroll', function () {
-      scrolling = true;
-      update();
-      clearTimeout(timer);
-      timer = setTimeout(function () { scrolling = false; update(); }, 3000);
-    }, { passive: true });
     new IntersectionObserver(function (e) { onHero = e[e.length - 1].isIntersecting; update(); }, { rootMargin: '-72px 0px 0px 0px' }).observe(hero);
     new IntersectionObserver(function (e) { onFooter = e[e.length - 1].isIntersecting; update(); }).observe(footer);
   }
