@@ -36,8 +36,9 @@
 .embedded-agent-container{bottom:calc(56px + env(safe-area-inset-bottom,0px))!important}
 /* Automatic greeting hidden on this page only. The Jotform account setting is unchanged. */
 .ai-agent-chat-avatar-tooltip{display:none!important}
-/* Shown only after scrolling up, away from the top section and footer. An open chat or a focused button is never hidden. */
+/* Shown only while scrolling, away from the top section and footer. An open chat, or a button being pointed at or focused, stays. */
 html.azw-hide .azm-wa-float:not(:focus-visible),html.azw-hide .embedded-agent-container:not(.opened):not(:focus-within),html.azw-hide .embedded-agent-container:not(.opened):not(:focus-within) *{visibility:hidden!important}
+@media (hover:hover){html.azw-hide .azm-wa-float:hover,html.azw-hide .embedded-agent-container:hover,html.azw-hide .embedded-agent-container:hover *{visibility:visible!important}}
 /* Small chat button in the header, after the top section. It sits in empty header space, so it covers no page content. */
 .azw-chat{position:absolute;display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:1px solid #ad4d34;border-radius:999px;background:#fff;color:#ad4d34;cursor:pointer;visibility:hidden;opacity:0}
 .azw-chat:hover{background:#fff7f4}.azw-chat:focus-visible{outline:3px solid #5f342d;outline-offset:2px}
@@ -357,18 +358,18 @@ html.azw-past:not(.azw-open) .azw-chat{visibility:visible;opacity:1}
   var hero = d.querySelector('.azc-hero'), footer = d.querySelector('.azr-footer');
   if (hero && footer && hasIO) {
     var onHero = true, onFooter = false;
-    var goingUp = false, last = Math.max(window.pageYOffset, 0);
+    var scrolling = false, timer;
     var update = function () {
-      root.classList.toggle('azw-hide', !goingUp || onHero || onFooter);
+      root.classList.toggle('azw-hide', !scrolling || onHero || onFooter);
       root.classList.toggle('azw-past', !onHero);
     };
     update();
+    /* Shown while the page is scrolling, hidden again 3 seconds after it stops. */
     window.addEventListener('scroll', function () {
-      var y = Math.max(window.pageYOffset, 0);
-      if (Math.abs(y - last) < 8) return;
-      goingUp = y < last;
-      last = y;
+      scrolling = true;
       update();
+      clearTimeout(timer);
+      timer = setTimeout(function () { scrolling = false; update(); }, 3000);
     }, { passive: true });
     new IntersectionObserver(function (e) { onHero = e[e.length - 1].isIntersecting; update(); }, { rootMargin: '-72px 0px 0px 0px' }).observe(hero);
     new IntersectionObserver(function (e) { onFooter = e[e.length - 1].isIntersecting; update(); }).observe(footer);
