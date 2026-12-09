@@ -215,3 +215,10 @@ body.azr-site .azc-hero h1{max-width:15ch;font-size:clamp(38px,4.4vw,62px);line-
 
 /* Footer on phones: "Visit us" takes the full row so the email address stays on one line */
 @media (max-width:480px){.azr-footer-grid>:last-child{grid-column:1/-1}}
+
+.azc-team-profile{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(24px,5vw,72px);margin-top:32px;align-items:start}
+.azc-team-name h3{margin:0 0 6px;font-size:28px}
+.azc-team-role{margin:0 0 20px;color:var(--text)}
+.azc-team-bio p{margin:0 0 16px;max-width:60ch;color:var(--text);font-size:17px}
+.azc-reviews-copy{max-width:60ch;color:var(--text)}
+@media (max-width:860px){.azc-team-profile{grid-template-columns:1fr}}

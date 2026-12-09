@@ -245,6 +245,8 @@ address{font-style:normal}
 .azr-legal-entity span+span::before{content:"";position:absolute;left:-10px;top:.55em;width:3px;height:3px;border-radius:50%;background:#9d8379}
 .azr-legal-entity .azr-legal-office{flex-basis:100%;color:#cdb8b0}
 .azr-legal-entity .azr-legal-office::before{display:none}
+.azr-legal-entity .azr-legal-disclaimer{flex-basis:100%;color:#cdb8b0;font-size:13px;line-height:1.5}
+.azr-legal-entity .azr-legal-disclaimer::before{display:none}
 .azr-legal-entity strong{color:#fff;font-weight:600;letter-spacing:.01em;font-variant-numeric:tabular-nums}
 .azr-legal-links{display:flex;gap:6px;flex:none}
 .azr-footer .azr-legal-links a{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.18);font-size:14px;font-weight:600;color:#fff}
