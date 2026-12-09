@@ -2,6 +2,39 @@
   "trailingSlash": true,
   "redirects": [
     {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "^www\\.azcentre\\.com\\.sg$"
+        }
+      ],
+      "destination": "https://azcentre.com.sg/$1",
+      "statusCode": 301
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "^azcentre\\.com$"
+        }
+      ],
+      "destination": "https://azcentre.com.sg/$1",
+      "statusCode": 301
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "^www\\.azcentre\\.com$"
+        }
+      ],
+      "destination": "https://azcentre.com.sg/$1",
+      "statusCode": 301
+    },
+    {
       "source": "/aboutus-incorporation-services/",
       "destination": "/",
       "statusCode": 301
