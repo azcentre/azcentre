@@ -62,8 +62,9 @@ address{font-style:normal}
 .azr-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.97);border-bottom:1px solid transparent;transition:border-color .2s,box-shadow .2s}
 .azr-header.is-scrolled{border-bottom-color:var(--line);box-shadow:0 8px 24px -18px rgba(69,45,42,.35)}
 .azr-header-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:84px}
-.azr-brand{display:block;flex:none;line-height:0;border-radius:6px}
-.azr-brand img{width:176px;height:auto;position:relative;left:5.2px}
+.azr-brand{display:block;flex:0 1 300px;min-width:0;line-height:0;border-radius:6px}
+.azr-brand img{display:block;width:100%;height:auto}
+@media (min-width:1081px){.azr-nav{flex:none}}
 .azr-nav{display:flex;align-items:center;gap:4px;font-size:15px;font-weight:500}
 .azr-nav-link{display:inline-flex;align-items:center;gap:6px;padding:10px 14px;border-radius:999px;color:var(--ink);text-decoration:none;cursor:pointer;list-style:none;transition:background-color .2s,color .2s}
 .azr-nav-link::-webkit-details-marker{display:none}
@@ -273,7 +274,7 @@ address{font-style:normal}
 @media (max-width:1240px){.azr-nav-phone{display:none}}
 @media (max-width:1080px){
   .azr-header-inner{min-height:72px;flex-wrap:wrap;gap:0 16px}
-  .azr-brand img{width:150px;left:4.4px}
+  .azr-brand{flex:1 1 0;max-width:240px}
   .azr-menu-toggle{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:600 15px/1 var(--sans);cursor:pointer}
   .azr-menu-toggle .azr-icon{width:20px;height:20px}
   .azr-menu-close,.azr-header.is-open .azr-menu-open{display:none}
@@ -493,7 +494,7 @@ body.azr-site .azr-contact h2{color:#fff}
   .azr-header-inner>.azr-header-quote{display:inline-flex;margin-left:auto;min-height:44px;padding:8px 16px;font-size:14px}
   .azr-header-inner{column-gap:8px}
 }
-@media (max-width:360px){.azr-brand img{width:128px;left:3.8px}.azr-header-inner>.azr-header-quote{padding:8px 12px}.azr-menu-toggle{padding:8px 12px}}
+@media (max-width:360px){.azr-header-inner>.azr-header-quote{padding:8px 12px}.azr-menu-toggle{padding:8px 12px}}
 .azr-hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .azr-content a.azr-button{color:#fff}
 .azr-content a.azr-button:hover{color:#fff}
@@ -511,11 +512,9 @@ body.azr-site .azr-quote-aside h2{margin:0 0 12px;font-size:26px}
 @media (max-width:860px){.azr-quote-page{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:600px){.azr-hero-actions .azr-button{width:100%}.azc-steps-cta .azr-button{width:100%}}
 @media (max-width:420px){
-  .azr-brand img{width:132px;left:3.9px}
   .azr-menu-toggle{width:44px;justify-content:center;padding:0;gap:0;font-size:0!important}
   .azr-header-inner>.azr-header-quote{padding:8px 12px}
 }
-@media (max-width:360px){.azr-brand img{width:112px;left:3.3px}}
 /* Long service labels wrap on narrow screens instead of widening the page */
 @media (max-width:600px){
   .azr-hero-actions .azr-button,.azr-quote .azr-button,.azr-content a.azr-button{white-space:normal;text-align:center;max-width:100%;line-height:1.25;padding-block:10px}
