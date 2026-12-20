@@ -86,7 +86,12 @@
     },
     {
       "source": "/shop/",
-      "destination": "/contact-us/",
+      "destination": "/our-services/",
+      "statusCode": 301
+    },
+    {
+      "source": "/az-centre/",
+      "destination": "/about-us/",
       "statusCode": 301
     },
     {
