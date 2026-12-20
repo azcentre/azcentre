@@ -523,3 +523,24 @@ body.azr-site .azr-quote-aside h2{margin:0 0 12px;font-size:26px}
 /* One quote block per service page on small screens; breathing room above the hours line */
 .azr-content .azr-quote .azr-hours{margin-top:12px}
 @media (max-width:860px){.azr-content-layout:has(.azr-content .azr-quote) .azr-sidebar-card{display:none}}
+
+/* v4.5.0 navigation: simple Services dropdown, mobile shortcuts, scroll lock */
+.azr-dropdown-compact{position:relative}
+.azr-simple-list{list-style:none;margin:0;padding:6px}
+.azr-simple-list a{display:block;padding:11px 12px;border-radius:var(--r-sm);color:var(--ink);text-decoration:none;font-size:15px;line-height:1.3}
+.azr-simple-list a:hover,.azr-simple-list a[aria-current="page"]{background:var(--cream);color:var(--dark)}
+.azr-nav a[aria-current="page"]:not(.azr-button){color:var(--rust)}
+.azr-nav-shortcuts{display:none;list-style:none;margin:0;padding:0}
+@media (min-width:1081px){
+  .azr-dropdown-compact .azr-dropdown-panel{left:0;right:auto;width:300px}
+}
+@media (max-width:1080px){
+  .azr-nav-shortcuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 0}
+  .azr-nav-shortcuts a{display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:8px;border:1px solid var(--line);border-radius:var(--r-sm);color:var(--ink);text-decoration:none;font-size:15px;font-weight:500}
+  .azr-nav-shortcuts .azr-icon{width:18px;height:18px;color:var(--rust);flex:none}
+  html.azr-menu-open{overflow:hidden}
+}
+
+/* v4.5.0 quote page notices */
+.azr-quote-service,.azr-quote-status{margin:0 0 16px;padding:12px 16px;border:1px solid var(--line);border-left:4px solid var(--rust);border-radius:var(--r-sm);background:var(--cream);color:var(--ink);font-size:16px;line-height:1.5}
+.azr-quote-service[hidden],.azr-quote-status[hidden]{display:none}
