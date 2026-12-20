@@ -553,3 +553,14 @@ body.azr-site .azr-quote-aside h2{margin:0 0 12px;font-size:26px}
   .azr-footer{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
 }
 .azr-content .azr-quote .azr-quote-copy p a{display:inline;min-height:0;padding:0;font-size:inherit;line-height:inherit;color:var(--dark);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+
+/* v4.7.0 breadcrumb target size and pricing disclosure */
+.azr-breadcrumb a{display:inline-flex;align-items:center;min-height:24px}
+.azr-quote-info{background:var(--cream,#fff8f4);border-top:1px solid var(--line)}
+.azr-quote-info-inner{max-width:760px}
+.azr-quote-info h2{margin:0 0 12px}
+.azr-quote-info h3{margin:28px 0 10px;font-size:clamp(20px,2vw,24px)}
+.azr-quote-factors{margin:0 0 8px;padding-left:1.2em;list-style:disc}
+.azr-quote-factors li{margin:0 0 6px}
+.azr-quote-info .azr-button{margin-top:8px}
+#how-we-quote{scroll-margin-top:96px}
