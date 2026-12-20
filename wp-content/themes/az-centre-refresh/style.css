@@ -523,3 +523,44 @@ body.azr-site .azr-quote-aside h2{margin:0 0 12px;font-size:26px}
 /* One quote block per service page on small screens; breathing room above the hours line */
 .azr-content .azr-quote .azr-hours{margin-top:12px}
 @media (max-width:860px){.azr-content-layout:has(.azr-content .azr-quote) .azr-sidebar-card{display:none}}
+
+/* v4.5.0 navigation: simple Services dropdown, mobile shortcuts, scroll lock */
+.azr-dropdown-compact{position:relative}
+.azr-simple-list{list-style:none;margin:0;padding:6px}
+.azr-simple-list a{display:flex;align-items:center;min-height:44px;padding:8px 12px;border-radius:var(--r-sm);color:var(--ink);text-decoration:none;font-size:15px;line-height:1.3}
+.azr-simple-list a:hover,.azr-simple-list a[aria-current="page"]{background:var(--cream);color:var(--dark)}
+.azr-nav a[aria-current="page"]:not(.azr-button){color:var(--rust)}
+.azr-nav-shortcuts{display:none;list-style:none;margin:0;padding:0}
+@media (min-width:1081px){
+  .azr-dropdown-compact .azr-dropdown-panel{left:0;right:auto;width:300px}
+}
+@media (max-width:1080px){
+  .azr-nav-shortcuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 0}
+  .azr-nav-shortcuts a{display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:8px;border:1px solid var(--line);border-radius:var(--r-sm);color:var(--ink);text-decoration:none;font-size:15px;font-weight:500}
+  .azr-nav-shortcuts .azr-icon{width:18px;height:18px;color:var(--rust);flex:none}
+  html.azr-menu-open{overflow:hidden}
+}
+
+/* v4.5.0 quote page notices */
+.azr-quote-service,.azr-quote-status{margin:0 0 16px;padding:12px 16px;border:1px solid var(--line);border-left:4px solid var(--rust);border-radius:var(--r-sm);background:var(--cream);color:var(--ink);font-size:16px;line-height:1.5}
+.azr-quote-service[hidden],.azr-quote-status[hidden]{display:none}
+.azr-quote-aside p+p{margin-top:12px}
+
+/* v4.6.0 mobile: compact floating WhatsApp button so it covers less content */
+@media (max-width:860px){
+  html body .azm-wa-float{width:44px;padding:0;justify-content:center;gap:0;font-size:0;line-height:0}
+  html body .azm-wa-float svg{margin:0;flex:none}
+  .azr-footer{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+}
+.azr-content .azr-quote .azr-quote-copy p a{display:inline;min-height:0;padding:0;font-size:inherit;line-height:inherit;color:var(--dark);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+
+/* v4.7.0 breadcrumb target size and pricing disclosure */
+.azr-breadcrumb a{display:inline-flex;align-items:center;min-height:24px}
+.azr-quote-info{background:var(--cream,#fff8f4);border-top:1px solid var(--line)}
+.azr-quote-info-inner{max-width:760px}
+.azr-quote-info h2{margin:0 0 12px}
+.azr-quote-info h3{margin:28px 0 10px;font-size:clamp(20px,2vw,24px)}
+.azr-quote-factors{margin:0 0 8px;padding-left:1.2em;list-style:disc}
+.azr-quote-factors li{margin:0 0 6px}
+.azr-quote-info .azr-button{margin-top:8px}
+#how-we-quote{scroll-margin-top:96px}
