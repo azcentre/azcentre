@@ -17,6 +17,13 @@
 
   var key = '';
   try { key = (new URLSearchParams(window.location.search).get('service') || '').toLowerCase(); } catch (e) {}
+  // Older links used Jotform's own parameter (q6_dropdown4=<option text>); map it to a service key.
+  if (!Object.prototype.hasOwnProperty.call(services, key)) {
+    try {
+      var legacy = (new URLSearchParams(window.location.search).get('q6_dropdown4') || '').toLowerCase();
+      Object.keys(services).forEach(function (k) { if (services[k].option === legacy) key = k; });
+    } catch (e) {}
+  }
   var chosen = Object.prototype.hasOwnProperty.call(services, key) ? services[key] : null;
 
   var note = root.querySelector('[data-azr-quote-service]');
