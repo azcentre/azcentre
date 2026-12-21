@@ -27,7 +27,7 @@ Text Domain: az-centre-refresh
 
 /* ---------- Base ---------- */
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:96px;-webkit-text-size-adjust:100%;scrollbar-color:#d8bfb2 var(--cream);accent-color:var(--rust)}
+html{scroll-behavior:smooth;scroll-padding-top:96px;scroll-padding-bottom:72px;-webkit-text-size-adjust:100%;scrollbar-color:#d8bfb2 var(--cream);accent-color:var(--rust)}
 body.azr-site{margin:0;background:#fff;color:var(--ink);font:400 17px/1.65 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;caret-color:var(--rust)}
 ::selection{background:var(--blush);color:var(--ink)}
 img{max-width:100%;height:auto}
@@ -62,7 +62,7 @@ address{font-style:normal}
 .azr-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.97);border-bottom:1px solid transparent;transition:border-color .2s,box-shadow .2s}
 .azr-header.is-scrolled{border-bottom-color:var(--line);box-shadow:0 8px 24px -18px rgba(69,45,42,.35)}
 .azr-header-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:84px}
-.azr-brand{display:block;flex:0 1 300px;min-width:0;line-height:0;border-radius:6px}
+.azr-brand{display:block;flex:0 1 300px;min-width:0;min-height:24px;line-height:0;border-radius:6px}
 .azr-brand img{display:block;width:100%;height:auto}
 @media (min-width:1081px){.azr-nav{flex:none}}
 .azr-nav{display:flex;align-items:center;gap:4px;font-size:15px;font-weight:500}
