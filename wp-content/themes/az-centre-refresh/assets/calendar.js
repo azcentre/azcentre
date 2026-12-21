@@ -174,7 +174,12 @@
     }
   }
 
-  function refresh(e) {
+  var statusEl = document.getElementById('azk-cal-status');
+  function setStatus(text) { if (statusEl) statusEl.textContent = text; }
+
+  // explicit is true when the "Show my deadlines" button was used. It then also moves focus to the month
+  // select if the month is missing, and scrolls to the results.
+  function refresh(e, explicit) {
     var now = sgNow();
     ensureYears(now);
     var notice = '';
@@ -188,9 +193,27 @@
     }
     syncMonths(now);
     render(now, notice);
+
+    var v = readInputs(now);
+    if (v && !v.past) {
+      monthSel.removeAttribute('aria-invalid');
+      setStatus('Showing deadlines for FYE ' + MONTHS[v.m - 1] + ' ' + v.y + '.');
+      if (explicit) {
+        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        out.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+      }
+    } else if (explicit || e) {
+      monthSel.setAttribute('aria-invalid', 'true');
+      setStatus(v && v.past
+        ? 'Choose ' + MONTHS[now.m - 1] + ' ' + now.y + ' or a later month.'
+        : 'Please choose your financial year end month first.');
+      if (explicit) monthSel.focus();
+    } else {
+      setStatus('');
+    }
   }
 
-  form.addEventListener('submit', function (e) { e.preventDefault(); refresh(null); });
-  form.addEventListener('change', refresh);
-  refresh(null);
+  form.addEventListener('submit', function (e) { e.preventDefault(); refresh(null, true); });
+  form.addEventListener('change', function (e) { refresh(e, false); });
+  refresh(null, false);
 })();
