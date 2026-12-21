@@ -165,6 +165,14 @@
         {
           "key": "X-Frame-Options",
           "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        },
+        {
+          "key": "Content-Security-Policy-Report-Only",
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://form.jotform.com https://cdn.jotfor.ms https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline' https://cdn.jotfor.ms; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com https://www.google.com; font-src 'self' data:; connect-src 'self' https://form.jotform.com https://cdn.jotfor.ms https://www.googletagmanager.com https://www.google-analytics.com https://www.google.com; frame-src https://form.jotform.com https://www.google.com; object-src 'none'; base-uri 'self'; frame-ancestors 'self'"
         }
       ]
     },
