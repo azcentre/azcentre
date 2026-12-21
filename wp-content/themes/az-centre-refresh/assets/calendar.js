@@ -1,14 +1,16 @@
 /* Compliance calendar: works out general statutory deadlines for a non-listed private company from the
    chosen financial year end month. Everything runs in the browser. The only inputs are two fixed-choice
-   selects and two checkboxes, and every result is built with textContent, never innerHTML. */
+   selects and two checkboxes, and every result is built with textContent, never innerHTML. The earliest
+   month offered follows the current Singapore month, so only upcoming deadlines are shown. */
 (function () {
   var form = document.getElementById('azk-cal-form');
   var out = document.getElementById('azk-cal-results');
   if (!form || !out) return;
+  var monthSel = form.elements['azk-month'];
+  var yearSel = form.elements['azk-year'];
+  if (!monthSel || !yearSel) return;
 
   var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-  var YEARS = [2026, 2027];
-
   var SRC = {
     eci: { label: 'IRAS: ECI filing', url: 'https://www.iras.gov.sg/taxes/corporate-income-tax/estimated-chargeable-income-%28eci%29-filing' },
     cit: { label: 'IRAS: Form C-S / C-S (Lite) / C', url: 'https://www.iras.gov.sg/taxes/corporate-income-tax/form-c-s-form-c-s-%28lite%29-form-c-filing' },
@@ -59,20 +61,73 @@
     return li;
   }
 
-  function readInputs() {
-    var m = parseInt(form.elements['azk-month'].value, 10);
-    var y = parseInt(form.elements['azk-year'].value, 10);
-    if (!(m >= 1 && m <= 12) || YEARS.indexOf(y) === -1) return null;
+  // Current year and month in Singapore. The calendar only offers financial year ends from this month onwards,
+  // so it rolls forward by itself and never needs a hard-coded year.
+  function sgNow() {
+    var y, m;
+    try {
+      new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Singapore', year: 'numeric', month: 'numeric' })
+        .formatToParts(new Date()).forEach(function (p) {
+          if (p.type === 'year') y = parseInt(p.value, 10);
+          if (p.type === 'month') m = parseInt(p.value, 10);
+        });
+    } catch (e) { /* fall through to the UTC+8 calculation */ }
+    if (!(y > 2000 && m >= 1 && m <= 12)) {
+      var d = new Date(Date.now() + 8 * 3600 * 1000);
+      y = d.getUTCFullYear();
+      m = d.getUTCMonth() + 1;
+    }
+    return { y: y, m: m };
+  }
+
+  // Year choices are the current Singapore year and the next one.
+  function ensureYears(now) {
+    var want = [now.y, now.y + 1];
+    var have = [];
+    for (var i = 0; i < yearSel.options.length; i++) have.push(parseInt(yearSel.options[i].value, 10));
+    if (have.length === 2 && have[0] === want[0] && have[1] === want[1]) return;
+    var keep = parseInt(yearSel.value, 10);
+    yearSel.replaceChildren();
+    want.forEach(function (y) {
+      var o = document.createElement('option');
+      o.value = String(y);
+      o.textContent = String(y);
+      yearSel.appendChild(o);
+    });
+    yearSel.value = String(want.indexOf(keep) !== -1 ? keep : now.y);
+  }
+
+  // In the current year, months before the current month cannot be chosen.
+  function syncMonths(now) {
+    var y = parseInt(yearSel.value, 10);
+    for (var i = 0; i < monthSel.options.length; i++) {
+      var o = monthSel.options[i];
+      var m = parseInt(o.value, 10);
+      o.disabled = !!(m >= 1 && y === now.y && m < now.m);
+    }
+  }
+
+  function readInputs(now) {
+    var m = parseInt(monthSel.value, 10);
+    var y = parseInt(yearSel.value, 10);
+    if (!(m >= 1 && m <= 12)) return null;
+    if (y < now.y || (y === now.y && m < now.m)) return { past: true };
+    if (y > now.y + 1) return null;
     return { m: m, y: y, gst: !!form.elements['azk-gst'].checked, staff: !!form.elements['azk-staff'].checked };
   }
 
-  function render() {
+  function render(now, notice) {
     out.replaceChildren();
-    var v = readInputs();
+    var v = readInputs(now);
     if (!v) {
       out.appendChild(el('p', 'Choose your financial year end month to see your deadlines.', 'azk-cal-empty'));
       return;
     }
+    if (v.past) {
+      out.appendChild(el('p', 'This calendar shows upcoming deadlines only, so financial year ends before ' + MONTHS[now.m - 1] + ' ' + now.y + ' are not available. Choose ' + MONTHS[now.m - 1] + ' ' + now.y + ' or a later month.', 'azk-cal-empty'));
+      return;
+    }
+    if (notice) out.appendChild(el('p', notice, 'azk-cal-sub'));
     var fye = { y: v.y, m: v.m, d: lastDay(v.y, v.m) };
     var ya = v.y + 1;
 
@@ -88,7 +143,7 @@
       'Non-listed companies must hold the AGM within 6 months after the financial year end. A private company need not hold one if it sends the financial statements to all members within 5 months after the year end, or if all members agree to dispense with it.', SRC.agm) });
     var ar = endOfMonthPlus(v.y, v.m, 7);
     items.push({ k: key(ar), li: row(fmt(ar), 'File the annual return with ACRA',
-      'Non-listed companies file within 7 months after the financial year end, and declare their AGM details (or exemption) when filing. Even dormant companies must file. Late filing can incur ACRA penalties.', SRC.ar) });
+      'Non-listed companies file within 7 months after the financial year end, and declare their AGM details (or exemption) when filing. A non-listed company with a share capital that keeps a branch register outside Singapore has 8 months. Even dormant companies must file. Late filing can incur ACRA penalties.', SRC.ar) });
     var cit = { y: ya, m: 11, d: 30 };
     items.push({ k: key(cit), li: row(fmt(cit), 'File Form C-S, Form C-S (Lite) or Form C for YA ' + ya,
       'Due by 30 November each year, even if the company had no income or made a loss, unless IRAS has granted a waiver. Form C-S is for companies with annual revenue of S$5 million or less that meet IRAS\u2019s other conditions. Form C-S (Lite) is for qualifying companies with annual revenue of S$200,000 or less.', SRC.cit) });
@@ -106,7 +161,7 @@
         var gstDue = endOfMonthPlus(v.y, v.m, 1);
         rec.appendChild(row('Every GST period',
           'File the GST return and pay, one month after each accounting period ends',
-          'Your return and payment are due 1 month after the end of each accounting period. For example, if an accounting period ends on ' + fmt(gstEnd) + ', the due date is ' + fmt(gstDue) + '. Your accounting periods are set by IRAS, so check yours in myTax Portal. A nil return must still be filed. A late submission penalty of S$200 applies, plus S$200 for each further completed month the return is outstanding, up to S$10,000 per return.', SRC.gst));
+          'Your return and payment are due 1 month after the end of each accounting period. For example, if an accounting period ends on ' + fmt(gstEnd) + ', the due date is ' + fmt(gstDue) + '. IRAS assigns your GST accounting periods, and they may differ from your financial year end, so check yours in myTax Portal. A nil return must still be filed. A late submission penalty of S$200 applies, plus S$200 for each further completed month the return is outstanding, up to S$10,000 per return.', SRC.gst));
       }
       if (v.staff) {
         var cpfDue = { y: v.y, m: v.m, d: lastDay(v.y, v.m) };
@@ -119,7 +174,46 @@
     }
   }
 
-  form.addEventListener('submit', function (e) { e.preventDefault(); render(); });
-  form.addEventListener('change', render);
-  render();
+  var statusEl = document.getElementById('azk-cal-status');
+  function setStatus(text) { if (statusEl) statusEl.textContent = text; }
+
+  // explicit is true when the "Show my deadlines" button was used. It then also moves focus to the month
+  // select if the month is missing, and scrolls to the results.
+  function refresh(e, explicit) {
+    var now = sgNow();
+    ensureYears(now);
+    var notice = '';
+    if (e && e.target === yearSel && monthSel.value !== '') {
+      var m = parseInt(monthSel.value, 10);
+      var y = parseInt(yearSel.value, 10);
+      if (y === now.y && m >= 1 && m < now.m) {
+        monthSel.value = String(now.m);
+        notice = 'The month was changed to ' + MONTHS[now.m - 1] + ' ' + now.y + ', the earliest month this calendar shows for ' + now.y + '.';
+      }
+    }
+    syncMonths(now);
+    render(now, notice);
+
+    var v = readInputs(now);
+    if (v && !v.past) {
+      monthSel.removeAttribute('aria-invalid');
+      setStatus('Showing deadlines for FYE ' + MONTHS[v.m - 1] + ' ' + v.y + '.');
+      if (explicit) {
+        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        out.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+      }
+    } else if (explicit || e) {
+      monthSel.setAttribute('aria-invalid', 'true');
+      setStatus(v && v.past
+        ? 'Choose ' + MONTHS[now.m - 1] + ' ' + now.y + ' or a later month.'
+        : 'Please choose your financial year end month first.');
+      if (explicit) monthSel.focus();
+    } else {
+      setStatus('');
+    }
+  }
+
+  form.addEventListener('submit', function (e) { e.preventDefault(); refresh(null, true); });
+  form.addEventListener('change', function (e) { refresh(e, false); });
+  refresh(null, false);
 })();
