@@ -1,0 +1,27 @@
+/* Compliance calendar page only. Uses the theme's colour variables. */
+.azk-cal-form{margin:0 0 32px;padding:22px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--tint)}
+.azk-cal-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0 0 18px}
+.azk-cal-field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.azk-cal-field label{font:600 15px/1.3 var(--sans);color:var(--ink)}
+.azk-cal-field select{width:100%}
+.azk-cal-checks{margin:0;padding:0;border:0;min-width:0}
+.azk-cal-checks legend{padding:0;margin:0 0 8px;font:600 15px/1.3 var(--sans);color:var(--ink)}
+.azk-cal-check{display:flex;align-items:flex-start;gap:10px;margin:0 0 8px;color:var(--ink)}
+.azk-cal-check input{flex:none;width:20px;height:20px;margin:2px 0 0;accent-color:var(--rust)}
+.azk-cal-check label{font:400 16px/1.4 var(--sans)}
+.azk-cal-note{margin:12px 0 0;font-size:14px;color:var(--text)}
+.azk-cal-empty,.azk-cal-sub{color:var(--text)}
+.azk-cal-list{list-style:none;margin:0 0 28px;padding:0;display:grid;gap:14px}
+.azk-cal-item{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:16px;margin:0;padding:18px;border:1px solid var(--line);border-radius:var(--r-md);background:#fff}
+.azk-cal-item::before{content:none;display:none}
+.azk-cal-date{margin:0;font:600 18px/1.3 var(--serif);color:var(--dark);overflow-wrap:anywhere}
+.azk-cal-body{min-width:0}
+.azk-cal-body h3{margin:0 0 6px;font:600 17px/1.35 var(--sans);color:var(--ink)}
+.azk-cal-body p{margin:0 0 8px;font-size:15px}
+.azk-cal-src{font-size:14px;color:var(--text)}
+.azk-cal-src a{overflow-wrap:anywhere}
+@media (max-width:640px){
+  .azk-cal-fields{grid-template-columns:minmax(0,1fr)}
+  .azk-cal-item{grid-template-columns:minmax(0,1fr);gap:8px;padding:16px}
+}
+@media print{.azk-cal-form{display:none}.azk-cal-item{break-inside:avoid}}
