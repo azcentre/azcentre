@@ -569,3 +569,35 @@ body.azr-site .azr-quote-aside h2{margin:0 0 12px;font-size:26px}
 .azr-premises{border-radius:14px;align-items:flex-start;max-width:100%}
 .azr-premises .azr-icon{margin-top:2px}
 .azr-promo{padding:clamp(20px,2.5vw,28px) 0 clamp(24px,3vw,32px);background:#fff}.azr-promo-card{display:flex;align-items:center;justify-content:space-between;gap:16px 24px;padding:16px 20px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--tint)}.azr-promo-text{min-width:0}.azr-promo-badge{display:inline-block;margin:0 0 6px;padding:2px 10px;border:1px solid #d3aa9a;border-radius:999px;color:var(--dark);font:600 12px/1.5 var(--sans);letter-spacing:.02em}.azr-promo .azr-promo-title{margin:0 0 2px;color:var(--ink);font:600 20px/1.3 var(--serif);letter-spacing:0}.azr-promo-desc{margin:0;color:var(--text);font-size:15px;line-height:1.5}.azr-promo-btn{flex:none}@media (max-width:700px){.azr-promo-card{flex-direction:column;align-items:stretch}.azr-promo-btn{width:100%;white-space:normal;text-align:center}}
+
+/* ===== AZ Centre 2.0 refinements ===== */
+:root{--r-sm:6px;--r-md:8px;--r-lg:12px}
+.azr-button,.azr-nav-link,.azr-menu-toggle,.azr-content button,.azr-content input[type=submit],.azr-quote .azr-button,.azr-quote-alt,.azr-footer .azr-legal-links a{border-radius:6px}
+.azr-content a.azr-button:not(.azr-button-outline){color:#fff;text-decoration:none}
+/* page headings: no decorative rings, tighter scale */
+.azr-page-hero{padding:40px 0 44px}
+.azr-page-hero::after{content:none}
+.azr-page-hero h1{margin-top:18px;font-size:clamp(34px,4vw,50px);line-height:1.12;text-wrap:balance}
+.azr-page-hero-icon{width:80px;height:80px;filter:none}
+.azr-sidebar-card{padding:26px}
+.azr-sidebar-card h2{font-size:24px;line-height:1.25}
+/* About: ruled two-column lists in place of stacked boxes */
+.azr-content ul.azr-about-serve,.azr-content ul.azr-link-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;margin-left:0;padding-left:0}
+.azr-content ul.azr-about-serve>li,.azr-content ul.azr-link-list>li{margin:0;padding:18px 0;border:0;border-top:1px solid var(--line);border-radius:0;background:none;box-shadow:none}
+.azr-content ul.azr-about-serve>li::before{content:none}
+.azr-content ul.azr-link-list>li>a{padding:0;border:0;border-radius:0;background:none;box-shadow:none}
+/* service pages: process */
+.azr-process ol{margin:20px 0 0;padding:0;list-style:none;counter-reset:azr-step;border-top:1px solid var(--line)}
+.azr-content .azr-process ol>li{position:relative;counter-increment:azr-step;margin:0;padding:18px 0 18px 52px;border-bottom:1px solid var(--line)}
+.azr-content .azr-process ol>li::before{content:counter(azr-step);position:absolute;left:0;top:18px;width:30px;height:30px;border:1px solid var(--rust);border-radius:50%;display:grid;place-items:center;color:var(--rust);font:600 14px/1 var(--sans)}
+.azr-content .azr-process h3{margin:2px 0 4px;font-size:20px}
+.azr-process p{margin:0}
+/* footer */
+.azr-footer a[href^="mailto:"]{overflow-wrap:normal;word-break:normal}
+@media (max-width:640px){.azr-content ul.azr-about-serve,.azr-content ul.azr-link-list{grid-template-columns:1fr}}
+@media (max-width:480px){.azr-footer-grid{grid-template-columns:1fr}}
+/* floating WhatsApp: icon only until there is room beside the content */
+@media (max-width:1439px){html body .azm-wa-float{width:48px;height:48px;padding:0;justify-content:center;gap:0;font-size:0;line-height:0}html body .azm-wa-float svg{margin:0;flex:none}}
+@media (max-width:380px){html body .azr-header .azr-nav-shortcuts{gap:6px;grid-template-columns:1.35fr 1fr 1fr}html body .azr-header .azr-nav-shortcuts a{padding-left:4px;padding-right:4px;gap:5px;font-size:14px;min-width:0}}
+/* Narrow phones: wrap the header CTA so the logo stays legible */
+@media (max-width:400px){.azr-header-inner>.azr-header-quote{max-width:96px;padding:6px 10px;font-size:13px;line-height:1.2;text-align:center;justify-content:center;white-space:normal}}
