@@ -599,3 +599,5 @@ body.azr-site .azr-quote-aside h2{margin:0 0 12px;font-size:26px}
 /* floating WhatsApp: icon only until there is room beside the content */
 @media (max-width:1439px){html body .azm-wa-float{width:48px;height:48px;padding:0;justify-content:center;gap:0;font-size:0;line-height:0}html body .azm-wa-float svg{margin:0;flex:none}}
 @media (max-width:380px){html body .azr-header .azr-nav-shortcuts{gap:6px;grid-template-columns:1.35fr 1fr 1fr}html body .azr-header .azr-nav-shortcuts a{padding-left:4px;padding-right:4px;gap:5px;font-size:14px;min-width:0}}
+/* Narrow phones: wrap the header CTA so the logo stays legible */
+@media (max-width:400px){.azr-header-inner>.azr-header-quote{max-width:96px;padding:6px 10px;font-size:13px;line-height:1.2;text-align:center;justify-content:center;white-space:normal}}
