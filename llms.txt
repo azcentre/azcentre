@@ -65,7 +65,7 @@ Fees charged by government agencies such as ACRA, and by third parties, are set 
 
 - [Homepage](https://azcentre.com.sg/): Overview of AZ Centre and its services.
 - [About AZ Centre](https://azcentre.com.sg/about-us/): Who AZ Centre is, the director's profile, office location and company details.
-- [Get a free quote](https://azcentre.com.sg/get-free-quote/): Online enquiry form for any of the services.
+- [Request a Quote](https://azcentre.com.sg/get-free-quote/): Online enquiry form for any of the services.
 - [Contact AZ Centre](https://azcentre.com.sg/contact-us/): Email, WhatsApp, telephone, office hours, map and directions.
 - [Career](https://azcentre.com.sg/career/): Careers at AZ Centre.
 - [Privacy Policy](https://azcentre.com.sg/privacy-policy/): How AZ Centre handles personal data under Singapore's Personal Data Protection Act (PDPA).

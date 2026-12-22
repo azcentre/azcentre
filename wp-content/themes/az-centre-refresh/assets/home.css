@@ -236,3 +236,8 @@ body.azr-site .azc-hero h1{max-width:15ch;font-size:clamp(38px,4.4vw,62px);line-
 .azc-intents-list p{margin:0 0 16px;font-size:16px}
 .azc-intent-quote{margin-top:auto;display:inline-flex;align-items:center;min-height:44px;color:var(--rust);font-weight:600;text-decoration:none}
 .azc-intent-quote:hover{text-decoration:underline}
+/* AZ Centre 2.0: audience grid never leaves a single orphan */
+.azc-audiences{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:900px){.azc-audiences{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.azc-audiences{grid-template-columns:1fr}}
+.azc-visual::after{content:none}
