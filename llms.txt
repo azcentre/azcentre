@@ -23,7 +23,7 @@ This file is published by AZ Centre Pte Ltd on its official website, https://azc
 
 1. The company was established in 2018.
 2. The AZ Centre team has over 15 years of professional experience in accounting and corporate services. This describes the team's experience, not the age of the company.
-3. The director, Hong Ling Tan, has over 17 years of corporate secretarial experience and holds Associate Membership of the Chartered Secretaries Institute of Singapore (CSIS). The CSIS membership is personal to Hong Ling Tan. AZ Centre Pte Ltd is not a CSIS member firm and holds no CSIS accreditation.
+3. Hong Ling Tan, Manager, has over 17 years of corporate secretarial experience and holds Associate Membership of the Chartered Secretaries Institute of Singapore (CSIS). The CSIS membership is personal to Hong Ling Tan. AZ Centre Pte Ltd is not a CSIS member firm and holds no CSIS accreditation.
 
 AZ Centre does not claim ISCA, SCTP, Xero or QuickBooks certification, and is not a Public Accounting Corporation.
 
@@ -64,7 +64,8 @@ Fees charged by government agencies such as ACRA, and by third parties, are set 
 ## Company pages
 
 - [Homepage](https://azcentre.com.sg/): Overview of AZ Centre and its services.
-- [About AZ Centre](https://azcentre.com.sg/about-us/): Who AZ Centre is, the director's profile, office location and company details.
+- [About AZ Centre](https://azcentre.com.sg/about-us/): Who AZ Centre is, office location and company details.
+- [Our Consultants](https://azcentre.com.sg/our-consultants/): Profiles of the AZ Centre team. Memberships and accreditations are held personally.
 - [Request a Quote](https://azcentre.com.sg/get-free-quote/): Online enquiry form for any of the services.
 - [Contact AZ Centre](https://azcentre.com.sg/contact-us/): Email, WhatsApp, telephone, office hours, map and directions.
 - [Career](https://azcentre.com.sg/career/): Careers at AZ Centre.

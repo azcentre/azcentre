@@ -166,7 +166,7 @@ address{font-style:normal}
 /* Legacy Elementor icons need explicit dimensions outside Elementor widgets. */
 .azr-content svg[aria-hidden="true"]{display:inline-block;width:20px;height:20px;max-width:20px;max-height:20px;flex:0 0 20px;vertical-align:middle;fill:currentColor}
 .azr-content a>svg[aria-hidden="true"]{width:22px;height:22px;max-width:22px;max-height:22px;flex-basis:22px;margin-left:8px}
-.azr-content a:has(>svg[aria-hidden="true"]){display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 16px;margin:6px 8px 6px 0;border:1px solid var(--line);border-radius:999px;font-size:15px;line-height:1.4;text-decoration:none;color:var(--dark)}
+.azr-content a:has(>svg[aria-hidden="true"]){display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 16px;margin:6px 8px 6px 0;border:1px solid var(--line);border-radius:10px;font-size:15px;line-height:1.4;text-decoration:none;color:var(--dark)}
 .azr-content a:has(>svg[aria-hidden="true"]):hover{background:var(--cream)}
 .azr-content a:not([class]):hover{text-decoration-thickness:2px}
 .azr-content img.azr-restored-background{display:block;max-height:320px;width:100%;object-fit:cover;border-radius:var(--r-md);background:var(--cream)}
@@ -572,7 +572,7 @@ body.azr-site .azr-quote-aside h2{margin:0 0 12px;font-size:26px}
 
 /* ===== AZ Centre 2.0 refinements ===== */
 :root{--r-sm:6px;--r-md:8px;--r-lg:12px}
-.azr-button,.azr-nav-link,.azr-menu-toggle,.azr-content button,.azr-content input[type=submit],.azr-quote .azr-button,.azr-quote-alt,.azr-footer .azr-legal-links a{border-radius:6px}
+.azr-button,.azr-header .azr-nav-shortcuts a,.azr-nav-link,.azr-menu-toggle,.azr-content button,.azr-content input[type=submit],.azr-quote .azr-button,.azr-quote-alt,.azr-footer .azr-legal-links a{border-radius:10px}
 .azr-content a.azr-button:not(.azr-button-outline){color:#fff;text-decoration:none}
 /* page headings: no decorative rings, tighter scale */
 .azr-page-hero{padding:40px 0 44px}

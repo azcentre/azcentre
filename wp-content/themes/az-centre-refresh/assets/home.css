@@ -173,7 +173,7 @@ body.azr-site .azc-hero h1{max-width:15ch;font-size:clamp(38px,4.4vw,62px);line-
 .azc-hub-services li::before{content:"";position:absolute;left:6px;top:0;bottom:0;border-left:2px solid #f0b9a2}
 .azc-hub-services li:last-child::before{bottom:calc(50% - 5px)}
 .azc-hub-services li::after{content:"";position:absolute;left:6px;top:calc(50% + 5px);width:22px;border-top:2px solid #f0b9a2}
-.azc-hub-services a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:8px 14px;border:1px solid rgba(255,255,255,.28);border-radius:var(--r-sm);color:#fff;font-weight:500;text-decoration:none}
+.azc-hub-services a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:8px 14px;border:1px solid rgba(255,255,255,.28);border-radius:10px;color:#fff;font-weight:500;text-decoration:none}
 .azc-hub-services a:hover{background:rgba(255,255,255,.1);color:#fff}
 .azc-hub-services a:focus-visible{outline:3px solid #f0b9a2;outline-offset:2px}
 @media (max-width:860px){
@@ -217,7 +217,8 @@ body.azr-site .azc-hero h1{max-width:15ch;font-size:clamp(38px,4.4vw,62px);line-
 @media (max-width:480px){.azr-footer-grid>:last-child{grid-column:1/-1}}
 
 .azc-team-profile{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(24px,5vw,72px);margin-top:32px;align-items:start}
-.azc-team-name h3{margin:0 0 6px;font-size:28px}
+.azc-team-profile+.azc-team-profile{padding-top:32px;border-top:1px solid var(--line)}
+.azc-team .azc-team-name h2{margin:0 0 6px;font-size:28px}
 .azc-team-role{margin:0 0 20px;color:var(--text)}
 .azc-team-bio p{margin:0 0 16px;max-width:60ch;color:var(--text);font-size:17px}
 .azc-reviews-copy{max-width:60ch;color:var(--text)}
