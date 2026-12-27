@@ -601,3 +601,9 @@ body.azr-site .azr-quote-aside h2{margin:0 0 12px;font-size:26px}
 @media (max-width:380px){html body .azr-header .azr-nav-shortcuts{gap:6px;grid-template-columns:1.35fr 1fr 1fr}html body .azr-header .azr-nav-shortcuts a{padding-left:4px;padding-right:4px;gap:5px;font-size:14px;min-width:0}}
 /* Narrow phones: wrap the header CTA so the logo stays legible */
 @media (max-width:400px){.azr-header-inner>.azr-header-quote{max-width:96px;padding:6px 10px;font-size:13px;line-height:1.2;text-align:center;justify-content:center;white-space:normal}}
+/* v5.0.3 floating buttons: WhatsApp 56px, Jotform chat launcher 64px scaled to 52px and centred above it */
+html body .azm-wa-float{height:56px;padding:0 22px 0 18px;font-size:15px}
+html body .azm-wa-float svg{width:26px;height:26px}
+@media (max-width:1439px){html body .azm-wa-float{width:56px;padding:0;font-size:0}}
+@media (max-width:860px){.azr-footer{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
+.embedded-agent-container:not(.opened) .ai-agent-chat-avatar{scale:.8125;translate:8px -4px}
