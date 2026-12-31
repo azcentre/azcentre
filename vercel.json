@@ -105,12 +105,12 @@
       "statusCode": 301
     },
     {
-      "source": "/category/:slug*",
+      "source": "/category/(.*)",
       "destination": "/post/",
       "statusCode": 301
     },
     {
-      "source": "/author/:slug*",
+      "source": "/author/(.*)",
       "destination": "/",
       "statusCode": 301
     },
@@ -171,8 +171,12 @@
           "value": "camera=(), microphone=(), geolocation=()"
         },
         {
+          "key": "Content-Security-Policy",
+          "value": "object-src 'none'; base-uri 'self'; frame-ancestors 'self'"
+        },
+        {
           "key": "Content-Security-Policy-Report-Only",
-          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://form.jotform.com https://cdn.jotfor.ms https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline' https://cdn.jotfor.ms; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com https://www.google.com; font-src 'self' data:; connect-src 'self' https://form.jotform.com https://cdn.jotfor.ms https://www.googletagmanager.com https://www.google-analytics.com https://www.google.com; frame-src https://form.jotform.com https://www.google.com; object-src 'none'; base-uri 'self'; frame-ancestors 'self'"
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://form.jotform.com https://www.jotform.com https://cdn.jotfor.ms https://*.googletagmanager.com https://*.google-analytics.com; style-src 'self' 'unsafe-inline' https://cdn.jotfor.ms; img-src 'self' data: https://www.jotform.com https://files.jotform.com https://*.google-analytics.com https://*.googletagmanager.com https://www.google.com; font-src 'self' data: https://cdn.jotfor.ms; connect-src 'self' https://form.jotform.com https://www.jotform.com https://cdn.jotfor.ms https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://www.google.com; frame-src https://form.jotform.com https://www.jotform.com https://www.google.com; object-src 'none'; base-uri 'self'; frame-ancestors 'self'"
         }
       ]
     },

@@ -66,6 +66,7 @@ Fees charged by government agencies such as ACRA, and by third parties, are set 
 - [Homepage](https://azcentre.com.sg/): Overview of AZ Centre and its services.
 - [About AZ Centre](https://azcentre.com.sg/about-us/): Who AZ Centre is, office location and company details.
 - [Our Consultants](https://azcentre.com.sg/our-consultants/): Profiles of the AZ Centre team. Memberships and accreditations are held personally.
+- [Singapore compliance calendar](https://azcentre.com.sg/compliance-calendar/): Free tool showing the main statutory deadlines for a non-listed private company, by financial year end.
 - [Request a Quote](https://azcentre.com.sg/get-free-quote/): Online enquiry form for any of the services.
 - [Contact AZ Centre](https://azcentre.com.sg/contact-us/): Email, WhatsApp, telephone, office hours, map and directions.
 - [Career](https://azcentre.com.sg/career/): Careers at AZ Centre.
@@ -75,6 +76,8 @@ Fees charged by government agencies such as ACRA, and by third parties, are set 
 
 General information published by AZ Centre. Each article shows its own published and updated dates on its page; rules change, so check the official sources below before relying on them.
 
+- [ECI, Form C-S and Form C-S (Lite): what your company has to file](https://azcentre.com.sg/eci-form-c-s-and-form-c-s-lite-explained/)
+- [Employer CPF obligations in Singapore](https://azcentre.com.sg/employer-cpf-obligations-singapore/)
 - [3 Steps for Incorporation of a Company in Singapore](https://azcentre.com.sg/3-steps-for-incorporation-of-a-company-in-singapore/)
 - [Checklist for Incorporation of Company](https://azcentre.com.sg/checklist-for-incorporation-of-company/)
 - [How to Determine Financial Year End for a New Company in Singapore](https://azcentre.com.sg/how-to-determine-financial-year-end-for-a-new-company-in-singapore/)
