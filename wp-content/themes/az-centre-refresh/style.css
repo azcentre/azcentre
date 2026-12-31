@@ -607,3 +607,9 @@ html body .azm-wa-float svg{width:32px;height:32px}
 @media (max-width:1439px){html body .azm-wa-float{width:68px;padding:0;font-size:0}}
 @media (max-width:860px){.azr-footer{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}}
 html body .embedded-agent-container:not(.opened){bottom:calc(74px + env(safe-area-inset-bottom,0px))!important}
+/* v5.0.5 wide screens: smaller WhatsApp pill, chat launcher lowered to keep the same gap */
+@media (min-width:1440px){
+html body .azm-wa-float{height:50px;padding:0 18px 0 14px;font-size:15px}
+html body .azm-wa-float svg{width:24px;height:24px}
+html body .embedded-agent-container:not(.opened){bottom:calc(56px + env(safe-area-inset-bottom,0px))!important}
+}
