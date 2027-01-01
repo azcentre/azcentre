@@ -31,3 +31,4 @@
 .azk-cal-state.is-upcoming{color:#2f5d3a;background:#f1f7f2}
 .azk-cal-state.is-due{color:#7a4a00;background:#fff6e3}
 .azk-cal-state.is-passed{color:#8f2415;background:#fdf0ed}
+.azk-cal-field-wide{grid-column:1/-1}

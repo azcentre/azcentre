@@ -39,41 +39,51 @@
   onScroll();
 })();
 
-/* Floating WhatsApp and chat buttons. Below 1560px there is no empty margin wide enough for them, so they
-   step aside while the visitor scrolls down to read and come back on any scroll up. On the quote page they
-   also start hidden, and stay hidden while a form field is in use, if the form or the contact box is
-   underneath them. That page has its own WhatsApp, phone and email links. */
+/* Keyboard access for the chat launcher. Jotform draws it as a picture with a mouse click only, so it cannot
+   be reached with the Tab key. This labels it as a button and passes Enter and Space on as a click. It adds
+   nothing to Jotform's own code, and if Jotform renames the launcher the mouse click still works as before. */
 (function () {
-  var root = document.documentElement;
-  var button = document.querySelector('.azm-wa-float');
-  var quote = document.querySelector('[data-azr-quote]');
-  var panel = quote && (quote.closest('.azr-quote-page') || quote);
-  var last = Math.max(0, window.scrollY);
-  var scrolled = false;
+  var byKeyboard = false;
 
-  function narrow() { return window.innerWidth < 1560; }
-  function away(on) { root.classList.toggle('azw-away', on); }
-  function overPanel() {
-    if (!panel || !button || !narrow()) return false;
-    var r = panel.getBoundingClientRect();
-    return r.right > button.getBoundingClientRect().left && r.bottom > window.innerHeight - 170 && r.top < window.innerHeight - 12;
+  function prepare(box) {
+    var button = box.querySelector('.ai-agent-chat-avatar');
+    if (!button) return;
+    var open = box.classList.contains('opened');
+    if (button.getAttribute('role') !== 'button') {
+      button.setAttribute('role', 'button');
+      button.setAttribute('aria-label', 'Chat with our AI assistant');
+      button.addEventListener('keydown', function (e) {
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        e.preventDefault();
+        if (e.repeat) return;
+        byKeyboard = true;
+        button.click();
+      });
+    }
+    button.setAttribute('aria-expanded', open ? 'true' : 'false');
+    button.tabIndex = open ? -1 : 0; // the open chat window covers the launcher
+    if (!open && byKeyboard) { byKeyboard = false; button.focus(); }
   }
-  function usingForm() { return !!quote && quote.contains(document.activeElement); }
 
-  window.addEventListener('scroll', function () {
-    var y = Math.max(0, window.scrollY);
-    var d = y - last;
-    if (Math.abs(d) < 6) return;
-    last = y;
-    scrolled = true;
-    away(narrow() && ((d > 0 && y > 80) || (usingForm() && overPanel())));
-  }, { passive: true });
-  window.addEventListener('resize', function () { if (!narrow()) away(false); });
-
-  if (quote) {
-    away(overPanel());
-    if ('ResizeObserver' in window) new ResizeObserver(function () { if (!scrolled) away(overPanel()); }).observe(panel);
-    // The form is in its own frame, so a click into it shows up here as the window losing focus.
-    window.addEventListener('blur', function () { setTimeout(function () { if (usingForm() && overPanel()) away(true); }, 0); });
+  // The chat loads after the page, so wait for it, then follow it as it opens and closes.
+  function find() {
+    var box = document.querySelector('.embedded-agent-container');
+    if (!box) return false;
+    var wasOpen = null;
+    var launcher = null;
+    function update() {
+      var open = box.classList.contains('opened');
+      var now = box.querySelector('.ai-agent-chat-avatar');
+      if (open === wasOpen && now === launcher) return;
+      wasOpen = open;
+      launcher = now;
+      prepare(box);
+    }
+    new MutationObserver(update).observe(box, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+    update();
+    return true;
   }
+  if (!('MutationObserver' in window) || find()) return;
+  var waiting = new MutationObserver(function () { if (find()) waiting.disconnect(); });
+  waiting.observe(document.body, { childList: true, subtree: true });
 })();

@@ -36,7 +36,7 @@
     },
     {
       "source": "/aboutus-incorporation-services/",
-      "destination": "/",
+      "destination": "/about-us/",
       "statusCode": 301
     },
     {
@@ -66,22 +66,7 @@
     },
     {
       "source": "/basic-package-s-450/",
-      "destination": "/contact-us/",
-      "statusCode": 301
-    },
-    {
-      "source": "/cart/",
-      "destination": "/contact-us/",
-      "statusCode": 301
-    },
-    {
-      "source": "/checkout/",
-      "destination": "/contact-us/",
-      "statusCode": 301
-    },
-    {
-      "source": "/shop/checkout/",
-      "destination": "/contact-us/",
+      "destination": "/our-services/#how-we-quote",
       "statusCode": 301
     },
     {
@@ -95,13 +80,8 @@
       "statusCode": 301
     },
     {
-      "source": "/my-account/",
-      "destination": "/contact-us/",
-      "statusCode": 301
-    },
-    {
       "source": "/pricing/",
-      "destination": "/contact-us/",
+      "destination": "/our-services/#how-we-quote",
       "statusCode": 301
     },
     {
@@ -111,7 +91,7 @@
     },
     {
       "source": "/author/(.*)",
-      "destination": "/",
+      "destination": "/post/",
       "statusCode": 301
     },
     {

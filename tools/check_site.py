@@ -122,6 +122,9 @@ if len(listed) != len(set(listed)):
 
 config = json.loads((ROOT / 'vercel.json').read_text(encoding='utf-8'))
 sources = {r['source'] for r in config.get('redirects', []) if not r.get('has')}
+for old in ('/cart/', '/checkout/', '/shop/checkout/', '/my-account/'):
+    if old in sources or exists(old):
+        fail('vercel.json', f'{old} is an old shop address and should show the not-found page')
 for rule in config.get('redirects', []):
     source = rule['source']
     # Vercel adds the final slash before it looks at redirects, so a page rule must be able to match one.
@@ -129,6 +132,10 @@ for rule in config.get('redirects', []):
         fail('vercel.json', f'{source} can never match, because every page address ends with a slash')
     target = rule['destination']
     if target.startswith('/'):
+        target, _, section = target.partition('#')
+        page = html.get(target.lstrip('/') + 'index.html', '')
+        if section and f'id="{section}"' not in page:
+            fail('vercel.json', f'{source} redirects to a missing section #{section} on {target}')
         if not exists(target):
             fail('vercel.json', f'{rule["source"]} redirects to a missing page {target}')
         if target in sources:
